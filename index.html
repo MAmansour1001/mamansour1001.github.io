@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="fr" data-lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Mohamed-Amine Mansour</title>
+<meta name="description" content="Élève-ingénieur en génie des installations nucléaires, apprenti chez EDF au CNPE de Chooz. Conduite des REP, formation, digitalisation pédagogique.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<style>
+/* VOICE  cinematic personal site, calm and confident, like a high-end venue site
+   IDEA   looking down into a reactor pool: deep water, Cherenkov blue light, instruments glowing in the dark
+   PICTURE full-screen live canvas of a glowing core seen from above, bubbles rising, light following the pointer
+   COLOUR one dark world: abyss #040b16, deep #071a2e, Cherenkov blue #5cc8ff, white ink, primary-circuit red for what matters
+   TYPE   Archivo only: expanded width for display, normal width for text
+   LAYOUT full-bleed hero, marquee band, word-fill statement, stacked sticky project panels, synoptic, timelines, big contact */
+:root{color-scheme:dark;
+--abyss:#040b16;--deep:#071a2e;--panel:#0b2240;--panel2:#10305a;
+--ink:#eaf3ff;--mute:#a3b8d0;--line:rgba(150,200,255,.17);
+--glow:#5cc8ff;--glow2:#bdeeff;--prim:#ff5a3c;--cool:#2ec4b6;--ok:#3ddc84;--amb:#ffc044;--off:#2a4364;
+--ease-out:cubic-bezier(.23,1,.32,1);
+--wide:"wdth" 118;--xwide:"wdth" 125}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px;background:var(--abyss);scrollbar-color:var(--off) var(--abyss)}
+::selection{background:rgba(92,200,255,.35)}
+body{margin:0;background:var(--abyss);color:var(--ink);font:17px/1.65 Archivo,system-ui,sans-serif;overflow-x:clip;letter-spacing:.003em}
+:root[data-lang=en] .fr{display:none!important}
+:root:not([data-lang=en]) .en{display:none!important}
+h1,h2,h3{margin:0;line-height:1.02;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(34px,4.6vw,64px);font-weight:750;font-variation-settings:var(--wide);margin-bottom:18px}
+h3{font-size:clamp(21px,2vw,26px);font-weight:700;font-variation-settings:"wdth" 108;line-height:1.12}
+p{margin:0 0 14px;text-wrap:pretty}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(64px,9vw,140px) max(5vw,18px)}
+.deep{background:var(--deep)}
+.lead{font-size:clamp(18px,1.6vw,20px);color:var(--mute);max-width:62ch}
+.muted{color:var(--mute)}
+.skip{position:absolute;left:12px;top:-80px;z-index:50;background:var(--ink);color:var(--abyss);padding:12px 16px;border-radius:8px;font-weight:600}
+.skip:focus{top:12px}
+button:focus-visible,a:focus-visible{outline:3px solid var(--glow);outline-offset:3px}
+/* nav */
+nav{position:fixed;inset:0 0 auto;z-index:20;transition:background-color 300ms ease,border-color 300ms ease;border-bottom:1px solid transparent}
+nav.solid{background:rgba(4,11,22,.92);border-color:var(--line)}
+.navin{display:flex;align-items:center;gap:14px;padding:10px max(5vw,18px);max-width:calc(1240px + 10vw);margin:0 auto}
+.brand{font-weight:800;font-variation-settings:var(--wide);font-size:18px;text-decoration:none;white-space:nowrap;display:inline-flex;align-items:center;min-height:44px}
+.links{display:flex;gap:2px;overflow-x:auto;flex:1;scrollbar-width:none}
+.links a{flex:none;text-decoration:none;padding:11px 11px;border-radius:999px;color:var(--mute);font-size:15px;font-weight:500;transition:color 160ms ease,background-color 160ms ease}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;flex:none}
+.lang button{font:600 14px Archivo,sans-serif;border:0;background:transparent;color:var(--mute);padding:0 14px;min-height:44px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--abyss)}
+/* hero */
+.hero{position:relative;min-height:100svh;display:grid;align-items:end;overflow:hidden;isolation:isolate}
+#core{position:absolute;inset:0;width:100%;height:100%;z-index:-2;display:block}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(4,11,22,0) 40%,rgba(4,11,22,.75) 78%,var(--abyss))}
+.hin{padding:0 max(5vw,18px) clamp(40px,7vh,84px);max-width:calc(1240px + 10vw);margin:0 auto;width:100%}
+h1{font-size:clamp(38px,9.4vw,124px);font-weight:800;font-variation-settings:var(--xwide);line-height:.94;letter-spacing:-.035em}
+.ln{display:block;overflow:hidden;padding-bottom:.04em}
+.ln>span{display:block;animation:up 1000ms var(--ease-out) both;animation-delay:var(--d,0ms)}
+@keyframes up{from{transform:translateY(105%)}}
+.sub{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px 48px;align-items:start;margin-top:clamp(20px,3vw,36px)}
+.role{font-size:clamp(19px,1.9vw,23px);font-weight:600;line-height:1.35;margin:0;max-width:36ch}
+.intro{color:var(--mute);margin:0;max-width:52ch}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 24px;border-radius:999px;font-weight:650;text-decoration:none;border:1.5px solid var(--ink);color:var(--ink);background:transparent;font-size:16px;cursor:pointer;font-family:inherit;transition:transform 160ms var(--ease-out),background-color 200ms ease,color 200ms ease}
+.btn.main{background:var(--ink);color:var(--abyss)}
+.btn:active,.lang button:active{transform:scale(.97)}
+.fadein{animation:fade 900ms var(--ease-out) both;animation-delay:var(--d,0ms)}
+@keyframes fade{from{opacity:0;transform:translateY(14px)}}
+@media(hover:hover) and (pointer:fine){.btn:hover{background:var(--glow);border-color:var(--glow);color:var(--abyss)}.links a:hover{color:var(--ink);background:rgba(150,200,255,.1)}.lang button:hover{color:var(--ink)}}
+/* marquee */
+.mq{border-block:1px solid var(--line);overflow:hidden;background:var(--deep)}
+.mqt{display:flex;width:max-content;animation:slide 38s linear infinite}
+.mq:hover .mqt{animation-play-state:paused}
+.mqt span{display:inline-flex;align-items:center;gap:28px;padding:22px 14px 22px 0;font-size:clamp(20px,2.4vw,30px);font-weight:700;font-variation-settings:var(--wide);white-space:nowrap;color:var(--glow2)}
+.mqt span::after{content:"";width:10px;height:10px;border-radius:2px;background:var(--glow);box-shadow:0 0 12px var(--glow);margin-right:14px}
+@keyframes slide{to{transform:translateX(-50%)}}
+/* reveal */
+.js [data-r]{opacity:0;transform:translateY(28px);transition:opacity 900ms var(--ease-out),transform 900ms var(--ease-out);transition-delay:var(--d,0ms)}
+.js [data-r].in{opacity:1;transform:none}
+/* role */
+.fill{font-size:clamp(24px,3vw,40px);line-height:1.28;font-weight:600;letter-spacing:-.015em;max-width:30ch;margin:26px 0 0}
+.fill span{transition:opacity 260ms ease}
+.pull{color:var(--glow2);font-size:clamp(18px,1.7vw,21px);font-weight:600;margin-top:28px;max-width:52ch}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(28px,5vw,80px);margin-top:clamp(48px,6vw,88px)}
+.ch{font-size:22px;margin:0 0 6px;padding-bottom:14px;border-bottom:1px solid var(--ink)}
+.facts{display:grid;grid-template-columns:auto minmax(0,1fr);margin:0}
+.facts dt,.facts dd{padding:13px 0;border-bottom:1px solid var(--line);margin:0}
+.facts dt{color:var(--mute);padding-right:18px}
+.facts dd{font-weight:600}
+.quals{list-style:none;margin:0;padding:0}
+.quals li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;padding:13px 0;border-bottom:1px solid var(--line)}
+.quals b{font-weight:700}
+.quals .d{color:var(--mute);font-size:15px;white-space:nowrap}
+.quals .t{grid-column:1/-1;font-size:15px;color:var(--mute)}
+/* lamps */
+.lamp{display:inline-block;width:12px;height:12px;border-radius:50%;flex:none;background:var(--off)}
+.lamp.done{background:var(--ok);box-shadow:0 0 10px rgba(61,220,132,.55)}
+.lamp.now{background:var(--amb);box-shadow:0 0 0 4px rgba(255,192,68,.2),0 0 12px rgba(255,192,68,.6)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:15px;color:var(--mute);margin:6px 0 0}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+/* project stack */
+.stack{margin-top:clamp(36px,5vw,64px);display:grid;gap:28px}
+.pc{position:relative;background:linear-gradient(160deg,var(--panel2),var(--panel) 55%);border:1px solid var(--line);border-radius:24px;padding:clamp(22px,3.4vw,48px);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(22px,4vw,56px);box-shadow:0 -18px 44px rgba(0,0,0,.4)}
+.pc .s{color:var(--mute);font-size:15px;margin:8px 0 16px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 18px;padding:0;list-style:none}
+.tags li{font-size:13px;font-weight:600;padding:4px 11px;border-radius:999px;border:1px solid var(--line);color:var(--glow2)}
+.steps{list-style:none;margin:0;padding:16px 0 0;border-top:1px solid var(--line);display:grid;gap:9px}
+.steps li{display:flex;align-items:center;gap:12px;font-size:15px}
+.vis{background:rgba(4,11,22,.55);border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;justify-content:center;gap:14px;min-height:260px}
+.vis .cap{font-size:15px;color:var(--mute);margin:0}
+.vis .big{font-size:clamp(34px,4vw,52px);font-weight:800;font-variation-settings:var(--wide);line-height:1;color:var(--ink)}
+.dots{display:grid;grid-template-columns:repeat(auto-fill,minmax(18px,1fr));gap:7px}
+.dots i{aspect-ratio:1;border-radius:5px;border:1.5px solid var(--off)}
+.dots i.on{background:var(--ok);border-color:var(--ok);box-shadow:0 0 12px rgba(61,220,132,.6)}
+.dots i.nw{border-color:var(--amb);animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{background:rgba(255,192,68,.45)}}
+.zones{display:grid;grid-template-columns:repeat(auto-fill,minmax(13px,1fr));gap:6px}
+.zones i{aspect-ratio:1;border-radius:50%;background:var(--off);animation:scan 4.2s linear infinite;animation-delay:calc(var(--k)*45ms)}
+@keyframes scan{0%,82%,100%{background:var(--off);box-shadow:none}88%{background:var(--prim);box-shadow:0 0 10px var(--prim)}}
+.bro{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--abyss)}
+.bro .bar{display:flex;gap:6px;padding:10px 12px;border-bottom:1px solid var(--line)}
+.bro .bar i{width:9px;height:9px;border-radius:50%;background:var(--off)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;padding:12px}
+.tabs b{font-size:13px;padding:4px 9px;border-radius:6px;border:1px solid var(--line);color:var(--mute);font-weight:700}
+.tabs b.cur{background:var(--prim);border-color:var(--prim);color:#fff}
+.bro p{padding:0 12px 14px;margin:0;font-size:15px}
+.seg{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px}
+.seg i{height:10px;border-radius:3px;background:var(--off)}
+.seg i.on{background:var(--glow);box-shadow:0 0 10px rgba(92,200,255,.6)}
+.chat{display:grid;gap:10px}
+.bub{max-width:88%;padding:11px 14px;border-radius:16px;font-size:15px;line-height:1.45}
+.bub.q{justify-self:end;background:var(--glow);color:var(--abyss);border-bottom-right-radius:5px;font-weight:600}
+.bub.a{background:var(--panel2);border:1px solid var(--line);border-bottom-left-radius:5px}
+.typing{display:inline-flex;gap:4px}
+.typing i{width:6px;height:6px;border-radius:50%;background:var(--mute);animation:dot 1.2s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes dot{50%{opacity:.25;transform:translateY(-3px)}}
+.chat .bub{animation:pop 9s var(--ease-out) infinite both;animation-delay:var(--d)}
+@keyframes pop{0%{opacity:0;transform:translateY(8px) scale(.97)}6%,88%{opacity:1;transform:none}96%,100%{opacity:0}}
+.also{margin:32px 0 0;color:var(--mute);max-width:70ch}
+/* synoptic */
+.fig{position:relative;height:clamp(320px,38vw,470px);margin-top:clamp(28px,4vw,48px);background:var(--panel);border:1px solid var(--line);border-radius:24px;overflow:hidden}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.fig text{font:600 14px Archivo,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--panel);stroke-width:4px}
+.fig text.tg{font-weight:800;font-size:13px}
+.flow{stroke-dasharray:7 11;animation:run 1.4s linear infinite}
+@keyframes run{to{stroke-dashoffset:-36}}
+.keys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 24px;margin-top:22px}
+.keys div{border-top:3px solid var(--c);padding-top:10px;font-size:15px;color:var(--mute)}
+.keys b{display:block;color:var(--ink);font-size:17px;font-variation-settings:var(--wide)}
+/* school */
+.case{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(24px,4vw,56px);background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:clamp(22px,3.4vw,44px);margin-top:clamp(28px,4vw,48px)}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:20px}
+.kpi{border-top:2px solid var(--glow);padding-top:8px}
+.kpi b{display:block;font-size:clamp(22px,2.4vw,30px);font-weight:800;font-variation-settings:var(--wide);line-height:1.1;white-space:nowrap}
+.kpi span{font-size:14px;color:var(--mute)}
+.gantt{display:grid;gap:6px;font-size:14px}
+.gr{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr);gap:12px;align-items:center}
+.gr .l{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--mute)}
+.gr .l b{font-weight:700;margin-right:6px;color:var(--ink)}
+.tr{position:relative;height:18px;background:repeating-linear-gradient(90deg,rgba(150,200,255,.06) 0 calc(5% - 1px),var(--line) calc(5% - 1px) 5%);border-radius:4px}
+.gb{position:absolute;top:2px;bottom:2px;border-radius:4px;background:var(--glow);opacity:.5;transform-origin:left}
+.gb.crit{background:var(--prim);opacity:1;box-shadow:0 0 12px rgba(255,90,60,.5)}
+.js .gantt .gb{transform:scaleX(0);transition:transform 900ms var(--ease-out);transition-delay:calc(var(--k)*80ms + 200ms)}
+.js .gantt.in .gb{transform:none}
+.gax{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin:6px 0 0 calc(9.5em + 12px)}
+.gnote{font-size:14px;color:var(--mute);margin-top:14px;display:flex;flex-wrap:wrap;gap:6px 18px}
+.gnote span{display:inline-flex;align-items:center;gap:7px}
+.sw{width:18px;height:10px;border-radius:3px;display:inline-block}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px clamp(28px,5vw,72px);margin-top:clamp(36px,5vw,56px)}
+.note{border-top:1px solid var(--ink);padding-top:18px}
+.note .s{color:var(--mute);font-size:15px;margin:6px 0 12px}
+/* timeline */
+.tl{list-style:none;margin:0;padding:0;position:relative}
+.tl::before{content:"";position:absolute;left:6px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--glow),var(--off));transform-origin:top}
+.js .tl::before{transform:scaleY(0);transition:transform 1400ms var(--ease-out) 150ms}
+.js .tl.in::before{transform:none}
+.tl li{position:relative;padding:0 0 28px 34px}
+.tl li::before{content:"";position:absolute;left:0;top:6px;width:14px;height:14px;border-radius:50%;background:var(--abyss);border:3px solid var(--glow)}
+.tl li.cur::before{background:var(--glow);box-shadow:0 0 14px var(--glow)}
+.tl .d{font-size:14px;color:var(--glow2);font-weight:600}
+.tl h3{font-size:21px;margin:4px 0 6px}
+.tl p{font-size:15px;color:var(--mute);margin:0}
+/* skills */
+.skills{border-top:1px solid var(--ink);margin-top:clamp(28px,4vw,48px)}
+.skr{display:grid;grid-template-columns:minmax(0,17em) minmax(0,1fr);gap:8px 32px;align-items:baseline;padding:20px 0;border-bottom:1px solid var(--line)}
+.skr h3{font-size:21px;display:flex;align-items:center;gap:12px}
+.skr ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 28px;color:var(--mute)}
+.sw2{width:12px;height:12px;border-radius:3px;flex:none;box-shadow:0 0 10px currentColor}
+.langs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:32px}
+.lg{border-top:1px solid var(--ink);padding-top:10px}
+.lg b{display:block;font-size:19px}
+.lg span{font-size:15px;color:var(--mute)}
+.soft{margin-top:22px;color:var(--mute)}
+/* contact */
+.contact{position:relative;overflow:hidden;background:radial-gradient(120% 90% at 85% 110%,rgba(92,200,255,.28),transparent 60%),var(--abyss);border-top:1px solid var(--line)}
+.contact h2{font-size:clamp(40px,7vw,100px);font-variation-settings:var(--xwide);font-weight:800;letter-spacing:-.035em}
+.mail{display:inline-block;font-size:clamp(22px,3.6vw,44px);font-weight:700;font-variation-settings:var(--wide);overflow-wrap:anywhere;margin:18px 0 26px;text-decoration:none;background:linear-gradient(var(--glow),var(--glow)) 0 100%/0 2px no-repeat;transition:background-size 400ms var(--ease-out)}
+.mail:hover{background-size:100% 2px}
+.where{margin-top:26px;color:var(--mute)}
+footer{background:var(--abyss);color:var(--mute);font-size:14px;padding:22px max(5vw,18px);border-top:1px solid var(--line)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ln>span,.fadein{animation:none}.mqt,.zones i,.dots i.nw,.typing i,.flow{animation:none}.chat .bub{animation:none;opacity:1}.js [data-r]{transform:none;transition:opacity 300ms ease}.js .gantt .gb,.js .tl::before{transform:none;transition:none}.btn:active{transform:none}}
+@media(min-width:900px) and (min-height:700px){.pc{position:sticky;top:calc(92px + var(--i)*22px)}}
+@media(max-width:1000px){.pc{grid-template-columns:minmax(0,1fr)}.vis{min-height:0}.keys{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.sub,.cols,.case{grid-template-columns:minmax(0,1fr)}.langs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.brand{display:none}.links{mask-image:linear-gradient(90deg,#000 78%,transparent)}.duo,.skr{grid-template-columns:minmax(0,1fr)}.gr{grid-template-columns:minmax(0,7.5em) minmax(0,1fr)}.gax{margin-left:calc(7.5em + 12px)}.gr .l b{display:none}.fig{height:310px}.kpis{gap:8px}.hero{align-items:end}}
+@media(max-width:360px){h1 .ln>span{white-space:normal!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main"><span class="fr">Aller au contenu</span><span class="en">Skip to content</span></a>
+<nav id="nav" aria-label="Sections">
+<div class="navin">
+<a class="brand" href="#top">M-A Mansour</a>
+<div class="links">
+<a href="#role"><span class="fr">Rôle</span><span class="en">Role</span></a>
+<a href="#projets"><span class="fr">Projets</span><span class="en">Projects</span></a>
+<a href="#n4"><span class="fr">Palier N4</span><span class="en">N4 reactor</span></a>
+<a href="#ecole"><span class="fr">École</span><span class="en">School</span></a>
+<a href="#parcours"><span class="fr">Parcours</span><span class="en">Background</span></a>
+<a href="#competences"><span class="fr">Compétences</span><span class="en">Skills</span></a>
+<a href="#contact">Contact</a>
+</div>
+<div class="lang" role="group" aria-label="Langue / Language">
+<button type="button" id="b-fr" data-set="fr" aria-pressed="true">FR</button>
+<button type="button" id="b-en" data-set="en" aria-pressed="false">EN</button>
+</div>
+</div>
+</nav>
+
+<main id="main">
+<header class="hero" id="top">
+<canvas id="core" aria-hidden="true"></canvas>
+<div class="hin">
+<h1><span class="ln"><span style="white-space:nowrap">Mohamed-Amine</span></span><span class="ln"><span style="--d:90ms">Mansour</span></span></h1>
+<div class="sub">
+<div class="fadein" style="--d:380ms">
+<p class="role fr">Élève-ingénieur en génie des installations nucléaires, apprenti chez EDF au CNPE de Chooz</p>
+<p class="role en">Nuclear engineering apprentice at EDF's Chooz nuclear power plant</p>
+</div>
+<div class="fadein" style="--d:480ms">
+<p class="intro fr">Je me forme à la conduite des réacteurs à eau pressurisée du palier N4 pour devenir formateur process certifié, et je modernise les outils de formation d'EDF.</p>
+<p class="intro en">I am learning to operate N4-series pressurised water reactors to become a certified process trainer, and I help modernise EDF's training tools.</p>
+<div class="btns">
+<a class="btn main" href="#projets"><span class="fr">Voir mes projets</span><span class="en">See my projects</span></a>
+<a class="btn" href="#contact"><span class="fr">Me contacter</span><span class="en">Get in touch</span></a>
+</div>
+</div>
+</div>
+</div>
+</header>
+
+<div class="mq" aria-hidden="true"><div class="mqt" id="mqt">
+<span class="fr">Conduite des REP</span><span class="en">PWR operations</span><span>Palier N4</span><span class="fr">Neutronique</span><span class="en">Neutronics</span><span class="fr">Sûreté nucléaire</span><span class="en">Nuclear safety</span><span>RCP</span><span class="fr">Radioprotection</span><span class="en">Radiation protection</span><span class="fr">Formation</span><span class="en">Training</span><span class="fr">Simulateur</span><span class="en">Simulator</span><span>VVP</span><span class="fr">Intelligence artificielle</span><span class="en">Artificial intelligence</span><span>ARE</span>
+</div></div>
+
+<section class="band" id="role">
+<div class="wrap">
+<h2 data-r><span class="fr">Apprendre à piloter un réacteur pour pouvoir l'enseigner</span><span class="en">Learning to operate a reactor in order to teach it</span></h2>
+<p class="fill fr">À l'UFPI de Chooz, l'unité d'EDF qui forme les agents du parc nucléaire, je prépare la certification de formateur process. Je suis les formations des futurs opérateurs, puis j'anime moi-même des thèmes. En parallèle, je modernise les outils de formation : simulateur, contenus numériques et intelligence artificielle.</p>
+<p class="fill en">At UFPI Chooz, the EDF unit that trains the staff of the French nuclear fleet, I am working towards process trainer certification. I sit in on future operators' courses, then deliver topics myself. Alongside this, I modernise training tools: simulator hardware, digital content and artificial intelligence.</p>
+<p class="pull fr" data-r>La compétence des équipes de conduite est une barrière de sûreté. Mieux les former, c'est réduire le risque d'erreur en salle de commande.</p>
+<p class="pull en" data-r>Operating crews' competence is a safety barrier. Training them better reduces the risk of error in the control room.</p>
+<div class="cols">
+<div data-r>
+<h3 class="ch"><span class="fr">Mon alternance en bref</span><span class="en">My apprenticeship at a glance</span></h3>
+<dl class="facts">
+<dt><span class="fr">Entreprise</span><span class="en">Employer</span></dt><dd>EDF, UFPI, CNPE de Chooz</dd>
+<dt><span class="fr">École</span><span class="en">School</span></dt><dd><span class="fr">Mines Saint-Étienne avec l'ISTP, diplôme en 2028</span><span class="en">Mines Saint-Étienne with ISTP, graduating 2028</span></dd>
+<dt><span class="fr">Spécialité</span><span class="en">Focus</span></dt><dd><span class="fr">Conduite des REP, palier N4</span><span class="en">PWR operations, N4 series</span></dd>
+<dt><span class="fr">Rythme</span><span class="en">Schedule</span></dt><dd><span class="fr">3 semaines école, 3 semaines entreprise</span><span class="en">3 weeks school, 3 weeks at EDF</span></dd>
+<dt><span class="fr">Anglais</span><span class="en">English</span></dt><dd>B2, TOEIC 770</dd>
+</dl>
+</div>
+<div data-r style="--d:120ms">
+<h3 class="ch"><span class="fr">Formations et habilitations EDF</span><span class="en">EDF training and qualifications</span></h3>
+<ul class="quals">
+<li><b>PFB3</b><span class="d"><span class="fr">oct.–nov. 2025</span><span class="en">Oct–Nov 2025</span></span><span class="t fr">Formation de base à la conduite du palier N4 : circuits primaire et secondaire, protection du réacteur.</span><span class="t en">Core N4 operations course: primary and secondary circuits, reactor protection.</span></li>
+<li><b><span class="fr">FISQ, habilitation SN1</span><span class="en">FISQ, SN1 clearance</span></b><span class="d"><span class="fr">validée</span><span class="en">obtained</span></span><span class="t fr">Formation initiale sûreté qualité.</span><span class="t en">Initial nuclear safety and quality training.</span></li>
+<li><b><span class="fr">RP1, radioprotection</span><span class="en">RP1, radiation protection</span></b><span class="d"><span class="fr">validée</span><span class="en">obtained</span></span><span class="t fr">Habilitation pour intervenir en zone contrôlée.</span><span class="t en">Clearance to work in controlled areas.</span></li>
+<li><b><span class="fr">CPTO, formateur process</span><span class="en">CPTO, process trainer</span></b><span class="d"><span class="fr">en cours</span><span class="en">in progress</span></span><span class="t fr">10 semaines de formation en fond de salle en 2026, puis animation encadrée.</span><span class="t en">10 weeks of observed courses in 2026, then supervised delivery.</span></li>
+<li><b><span class="fr">Formation pédagogique</span><span class="en">Teaching course</span></b><span class="d"><span class="fr">prévue</span><span class="en">planned</span></span><span class="t fr">Pour structurer ma pratique d'animation.</span><span class="t en">To structure my delivery as a trainer.</span></li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band deep" id="projets">
+<div class="wrap">
+<h2 data-r><span class="fr">Quatre projets menés chez EDF</span><span class="en">Four projects at EDF</span></h2>
+<p class="lead fr" data-r>Le point de départ : une génération de formateurs à renouveler, des besoins de formation en hausse avec la relance du nucléaire, et des outils pédagogiques à remettre à niveau.</p>
+<p class="lead en" data-r>The starting point: a generation of trainers to replace, growing training needs as French nuclear expands again, and teaching tools that need upgrading.</p>
+<div class="legend" data-r>
+<span><i class="lamp done"></i><span class="fr">terminé</span><span class="en">done</span></span>
+<span><i class="lamp now"></i><span class="fr">en cours</span><span class="en">in progress</span></span>
+<span><i class="lamp"></i><span class="fr">à venir</span><span class="en">upcoming</span></span>
+<span class="fr">Avancement à fin novembre 2026</span><span class="en">Status at end of November 2026</span>
+</div>
+<div class="stack">
+<article class="pc" style="--i:0">
+<div>
+<h3><span class="fr">Devenir formateur process certifié</span><span class="en">Becoming a certified process trainer</span></h3>
+<p class="s fr">Axe principal de mon apprentissage</p><p class="s en">Main thread of my apprenticeship</p>
+<p class="fr">Suivre les formations des futurs opérateurs, puis animer en autonomie. Premier thème animé : constitution de la matière et neutronique, validé sur les plans technique et pédagogique.</p>
+<p class="en">Sit in on future operators' courses, then deliver them on my own. First topic delivered: structure of matter and neutronics, validated on both technical and teaching grounds.</p>
+<ul class="tags"><li><span class="fr">Conduite N4</span><span class="en">N4 operations</span></li><li><span class="fr">Neutronique</span><span class="en">Neutronics</span></li><li><span class="fr">Animation</span><span class="en">Training delivery</span></li></ul>
+<ol class="steps">
+<li><i class="lamp done"></i><span class="fr">Formations PFB3 et FISQ</span><span class="en">PFB3 and FISQ courses</span></li>
+<li><i class="lamp now"></i><span class="fr">Fond de salle CPTO, 10 semaines</span><span class="en">CPTO observation, 10 weeks</span></li>
+<li><i class="lamp now"></i><span class="fr">Animation des thèmes, doublures et cafés pédagogiques</span><span class="en">Delivering topics, co-teaching, peer sessions</span></li>
+<li><i class="lamp"></i><span class="fr">Certification CPTO</span><span class="en">CPTO certification</span></li>
+</ol>
+</div>
+<div class="vis">
+<span class="big">1 / 38</span>
+<p class="cap fr">Thèmes du programme animés, de la neutronique à l'électricité de sauvegarde</p>
+<p class="cap en">Programme topics delivered, from neutronics to emergency power</p>
+<div class="dots" id="d38"></div>
+</div>
+</article>
+<article class="pc" style="--i:1">
+<div>
+<h3><span class="fr">Remettre en conformité la baie incendie du simulateur</span><span class="en">Upgrading the simulator's fire detection panel</span></h3>
+<p class="s fr">Baie JDT, en binôme avec un autre alternant</p><p class="s en">JDT panel, with a fellow apprentice</p>
+<p class="fr">La baie repose sur un automate de 1998 qui n'est plus réparable et ne correspond plus à la salle de commande. Nous la reconstruisons avec un automate programmable et un écran tactile, en conservant le câblage existant. Je conçois l'interface opérateur, pour environ 94 % de moins qu'une baie neuve.</p>
+<p class="en">The panel runs on a 1998 controller that can no longer be repaired and no longer matches the control room. We are rebuilding it with a programmable controller and a touchscreen, keeping the existing wiring. I design the operator interface, for about 94% less than a new panel.</p>
+<ul class="tags"><li><span class="fr">Automatisme</span><span class="en">Automation</span></li><li>IHM / HMI</li><li><span class="fr">Cahier des charges</span><span class="en">Specifications</span></li></ul>
+<ol class="steps">
+<li><i class="lamp done"></i><span class="fr">Cahier des charges validé, nov. 2026</span><span class="en">Specifications approved, Nov 2026</span></li>
+<li><i class="lamp"></i><span class="fr">Choix du matériel et devis, janv. 2027</span><span class="en">Hardware choice and quotes, Jan 2027</span></li>
+<li><i class="lamp"></i><span class="fr">Programmation de l'interface, 2027</span><span class="en">Interface programming, 2027</span></li>
+<li><i class="lamp"></i><span class="fr">Essais et mise en service, avr. 2028</span><span class="en">Testing and commissioning, Apr 2028</span></li>
+</ol>
+</div>
+<div class="vis">
+<span class="big">79</span>
+<p class="cap fr">Zones de détection et 4 fonctions à retrouver sur la nouvelle baie</p>
+<p class="cap en">Detection zones and 4 functions to restore on the new panel</p>
+<div class="zones" id="z79"></div>
+</div>
+</article>
+<article class="pc" style="--i:2">
+<div>
+<h3><span class="fr">Site de référence des systèmes N4</span><span class="en">N4 systems reference site</span></h3>
+<p class="s fr">Outil web pour les formateurs et les exploitants</p><p class="s en">Web tool for trainers and operators</p>
+<p class="fr">Un outil existait pour le palier 1 300 MW, rien pour le N4. J'ai recueilli les besoins auprès des formateurs et des exploitants, fait valider une maquette, et je rédige les fiches de chaque système à partir des dossiers de systèmes élémentaires.</p>
+<p class="en">A tool existed for the 1,300 MW series but not for N4. I gathered needs from trainers and operators, had a mock-up approved, and I am writing a page for each plant system from the system design documents.</p>
+<ul class="tags"><li><span class="fr">Recueil des besoins</span><span class="en">User research</span></li><li><span class="fr">Rédaction technique</span><span class="en">Technical writing</span></li></ul>
+<ol class="steps">
+<li><i class="lamp done"></i><span class="fr">Entretiens et priorisation des systèmes</span><span class="en">Interviews and system prioritisation</span></li>
+<li><i class="lamp done"></i><span class="fr">Arborescence et maquette validées</span><span class="en">Structure and mock-up approved</span></li>
+<li><i class="lamp now"></i><span class="fr">Contenus : 4 systèmes sur 8 rédigés</span><span class="en">Content: 4 of 8 systems written</span></li>
+<li><i class="lamp"></i><span class="fr">Mise en ligne de la V1, 2027</span><span class="en">Version 1 online, 2027</span></li>
+</ol>
+</div>
+<div class="vis">
+<div class="bro"><div class="bar"><i></i><i></i><i></i></div>
+<div class="tabs"><b>RAM</b><b>RAZ</b><b class="cur">RCP</b><b>RCV</b><b>REA</b><b>REN</b></div>
+<p class="fr">RCP : circuit primaire</p><p class="en">RCP: primary circuit</p></div>
+<div class="seg"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i></div>
+<p class="cap fr">4 systèmes rédigés sur 8 prévus pour la V1</p><p class="cap en">4 of the 8 systems planned for V1 written</p>
+</div>
+</article>
+<article class="pc" style="--i:3">
+<div>
+<h3><span class="fr">Correspondant IA de la formation</span><span class="en">AI lead for training</span></h3>
+<p class="s fr">Un cadre d'usage de l'IA à l'UFPI</p><p class="s en">An AI usage framework for UFPI</p>
+<p class="fr">Aucun cadre n'existait pour utiliser l'IA en formation. Après le recueil des cas d'usage, je teste des outils au regard de la conformité informatique d'EDF et de la confidentialité, pour rédiger un cadre validé par le référent IA national.</p>
+<p class="en">There was no framework for using AI in training. After mapping use cases, I am testing tools against EDF's IT compliance and confidentiality rules to write a framework approved by the national AI lead.</p>
+<ul class="tags"><li><span class="fr">IA générative</span><span class="en">Generative AI</span></li><li><span class="fr">Conduite du changement</span><span class="en">Change management</span></li></ul>
+<ol class="steps">
+<li><i class="lamp done"></i><span class="fr">Cas d'usage prioritaires identifiés</span><span class="en">Priority use cases identified</span></li>
+<li><i class="lamp now"></i><span class="fr">Test d'au moins 5 outils</span><span class="en">Testing at least 5 tools</span></li>
+<li><i class="lamp"></i><span class="fr">Cadre d'usage validé, 2027</span><span class="en">Framework approved, 2027</span></li>
+<li><i class="lamp"></i><span class="fr">Formation des formateurs, 2027–2028</span><span class="en">Training the trainers, 2027–2028</span></li>
+</ol>
+</div>
+<div class="vis">
+<div class="chat">
+<div class="bub q" style="--d:0s"><span class="fr">Quel est le rôle du pressuriseur ?</span><span class="en">What does the pressuriser do?</span></div>
+<div class="bub a" style="--d:.9s"><span class="typing"><i></i><i></i><i></i></span></div>
+<div class="bub a" style="--d:1.8s"><span class="fr">Il maintient la pression du circuit primaire et absorbe les variations de volume de l'eau.</span><span class="en">It holds primary circuit pressure and absorbs changes in water volume.</span></div>
+</div>
+<p class="cap fr">Piste étudiée : un assistant qui répond aux questions de compréhension des futurs opérateurs à partir de la documentation officielle.</p>
+<p class="cap en">Idea under study: an assistant that answers trainee operators' questions from official documentation.</p>
+</div>
+</article>
+</div>
+<p class="also fr" data-r>Je conçois aussi des supports de formation, dont un quiz nucléaire interactif développé en React pour présenter mon projet d'apprentissage.</p>
+<p class="also en" data-r>I also design training materials, including an interactive nuclear quiz built in React to present my apprenticeship project.</p>
+</div>
+</section>
+
+<section class="band" id="n4">
+<div class="wrap">
+<h2 data-r><span class="fr">Le palier N4, mon terrain d'apprentissage</span><span class="en">The N4 reactor, where I learn</span></h2>
+<p class="lead fr" data-r>Chooz B compte deux réacteurs à eau pressurisée de 1 450 MW, têtes de série du palier N4, le plus puissant du parc historique français.</p>
+<p class="lead en" data-r>Chooz B has two 1,450 MW pressurised water reactors, the lead units of the N4 series, the most powerful of France's historic fleet.</p>
+<div class="fig" id="fig" role="img" aria-label="Schéma simplifié d'un réacteur à eau pressurisée : circuit primaire, générateur de vapeur, turbine, alternateur, condenseur refroidi par la Meuse" data-r></div>
+<div class="keys" data-r>
+<div style="--c:var(--prim)"><b>RCP</b><span class="fr">Circuit primaire</span><span class="en">Primary circuit</span></div>
+<div style="--c:var(--glow)"><b>VVP</b><span class="fr">Vapeur vive principale</span><span class="en">Main steam</span></div>
+<div style="--c:var(--glow2)"><b>ARE</b><span class="fr">Alimentation normale des générateurs de vapeur</span><span class="en">Steam generator feedwater</span></div>
+<div style="--c:var(--cool)"><b>CRF</b><span class="fr">Eau de refroidissement du condenseur</span><span class="en">Condenser cooling water</span></div>
+</div>
+</div>
+</section>
+
+<section class="band deep" id="ecole">
+<div class="wrap">
+<h2 data-r><span class="fr">Projets d'école : la gestion de projet appliquée au nucléaire</span><span class="en">School projects: project management for nuclear sites</span></h2>
+<p class="lead fr" data-r>Études de cas et rapports réalisés à l'ISTP en 2026.</p>
+<p class="lead en" data-r>Case studies and reports completed at ISTP in 2026.</p>
+<div class="case" data-r>
+<div>
+<h3><span class="fr">Réponse à un appel d'offres EDF pour un arrêt de tranche</span><span class="en">Bid for an EDF refuelling outage contract</span></h3>
+<p class="muted" style="margin:8px 0 14px;font-size:15px"><span class="fr">Étude de cas, réacteur de 1 300 MW</span><span class="en">Case study, 1,300 MW reactor</span></p>
+<p class="fr">Pour une entreprise de maintenance fictive, j'ai construit la réponse technique et financière à 9 ordres de travail de ventilation et de réfrigération : affectation des équipes selon leur niveau, contraintes de dosimétrie en zone contrôlée, planning avec chemin critique, décision go / no go par SWOT et chiffrage.</p>
+<p class="en">For a fictional maintenance contractor, I built the technical and financial bid for 9 ventilation and cooling work orders: crew allocation by skill level, dose constraints in controlled areas, a schedule with its critical path, a SWOT-based go / no-go decision and full costing.</p>
+<div class="kpis">
+<div class="kpi"><b>360 h</b><span class="fr">de travail, 9 ordres</span><span class="en">of work, 9 orders</span></div>
+<div class="kpi"><b>13 / 40</b><span class="fr">jours ouvrés utilisés</span><span class="en">working days used</span></div>
+<div class="kpi"><b>26 609 €</b><span class="fr">prix de l'offre</span><span class="en">bid price</span></div>
+</div>
+</div>
+<div>
+<div class="gantt" id="gantt" data-r aria-label="Planning des 9 ordres de travail, du 9 au 28 mars"></div>
+<div class="gax"><span>9</span><span>14</span><span>19</span><span>24</span><span>28</span></div>
+<div class="gnote"><span><i class="sw" style="background:var(--prim)"></i><span class="fr">chemin critique, porté par le seul électromécanicien confirmé</span><span class="en">critical path, set by the only senior technician</span></span><span><i class="sw" style="background:var(--glow);opacity:.5"></i><span class="fr">tâches avec marge</span><span class="en">tasks with slack</span></span><span class="fr">Mars 2026</span><span class="en">March 2026</span></div>
+</div>
+</div>
+<div class="duo">
+<article class="note" data-r>
+<h3><span class="fr">Rapport de connaissance de l'entreprise</span><span class="en">Company analysis report</span></h3>
+<p class="s fr">EDF, CNPE de Chooz et UFPI</p><p class="s en">EDF, Chooz plant and UFPI</p>
+<p class="fr">Modélisation SADT du processus de formation, diagnostic SWOT de l'UFPI, analyse du marché de l'électricité, et enquête par entretiens semi-directifs auprès d'un jeune ingénieur, d'un chargé de consignation et d'un ancien chef d'exploitation devenu formateur.</p>
+<p class="en">SADT model of the training process, SWOT diagnosis of UFPI, electricity market analysis, and semi-structured interviews with a young engineer, a lockout supervisor and a former shift manager turned trainer.</p>
+<ul class="tags"><li>SADT</li><li>SWOT</li><li><span class="fr">Enquête terrain</span><span class="en">Field interviews</span></li></ul>
+</article>
+<article class="note" data-r style="--d:120ms">
+<h3><span class="fr">Tuyingénierie, simulation de projet</span><span class="en">Tuyingénierie project simulation</span></h3>
+<p class="s fr">Travail en équipe</p><p class="s en">Team project</p>
+<p class="fr">Préparation du remplacement d'un réseau de tuyauterie incendie en huit semaines dans un bâtiment industriel : analyse des risques et fiches contraintes sur les déchets, les délais, la logistique, les traversées de paroi et l'indisponibilité du réseau incendie.</p>
+<p class="en">Planning the replacement of a fire protection piping network in an industrial building within eight weeks: risk analysis and constraint sheets covering waste, deadlines, logistics, wall penetrations and fire network downtime.</p>
+<ul class="tags"><li><span class="fr">Analyse des risques</span><span class="en">Risk analysis</span></li><li><span class="fr">Planification</span><span class="en">Planning</span></li></ul>
+</article>
+</div>
+</div>
+</section>
+
+<section class="band" id="parcours">
+<div class="wrap">
+<h2 data-r><span class="fr">De la chimie à la conduite des réacteurs</span><span class="en">From chemistry to reactor operations</span></h2>
+<div class="cols" style="margin-top:clamp(28px,4vw,48px)">
+<div>
+<h3 class="ch" data-r><span class="fr">Expérience</span><span class="en">Experience</span></h3>
+<ol class="tl" data-r style="margin-top:22px">
+<li class="cur"><span class="d"><span class="fr">Depuis septembre 2025</span><span class="en">Since September 2025</span></span><h3><span class="fr">Apprenti ingénieur, EDF</span><span class="en">Apprentice engineer, EDF</span></h3><p class="fr">UFPI, CNPE de Chooz. Formateur process en devenir et projets de digitalisation de la formation.</p><p class="en">UFPI training unit, Chooz nuclear power plant. Trainee process trainer and training digitalisation projects.</p></li>
+<li><span class="d"><span class="fr">Août 2023 – novembre 2024</span><span class="en">August 2023 – November 2024</span></span><h3><span class="fr">Vendeur, Leroy Merlin</span><span class="en">Sales associate, Leroy Merlin</span></h3><p class="fr">Vourles, contrat étudiant. Conseil client sur les produits et solutions techniques, mise en rayon et gestion des stocks.</p><p class="en">Vourles, student contract. Advised customers on products and technical solutions, restocking and inventory.</p></li>
+<li><span class="d"><span class="fr">Été 2022</span><span class="en">Summer 2022</span></span><h3><span class="fr">Agent logistique, Colddistribution</span><span class="en">Logistics agent, Colddistribution</span></h3><p class="fr">Manutention et stockage de marchandises en chambres froides.</p><p class="en">Handling and storing goods in cold rooms.</p></li>
+</ol>
+</div>
+<div>
+<h3 class="ch" data-r><span class="fr">Formation</span><span class="en">Education</span></h3>
+<ol class="tl" data-r style="margin-top:22px">
+<li class="cur"><span class="d">2025 – 2028</span><h3><span class="fr">Ingénieur en génie des installations nucléaires</span><span class="en">Engineering degree, nuclear facilities</span></h3><p class="fr">Mines Saint-Étienne en partenariat avec l'ISTP, par apprentissage. Physique nucléaire, sûreté, cycle du combustible, radiochimie, génie des procédés, construction mécanique, statistiques, management de projet.</p><p class="en">Mines Saint-Étienne with ISTP, apprenticeship track. Nuclear physics, safety, fuel cycle, radiochemistry, process engineering, mechanical design, statistics, project management.</p></li>
+<li><span class="d">2023 – 2025</span><h3><span class="fr">Licence de chimie, L1 et L2</span><span class="en">Chemistry degree, first two years</span></h3><p class="fr">Université Claude Bernard Lyon 1. Classé dans le premier quart de la promotion en première année.</p><p class="en">Université Claude Bernard Lyon 1. Ranked in the top quarter of the cohort in first year.</p></li>
+<li><span class="d">2022</span><h3><span class="fr">Baccalauréat général, mention assez bien</span><span class="en">French baccalaureate with honours</span></h3><p class="fr">Lycée Louis Aragon, Givors. Spécialités mathématiques et physique-chimie, avec 18/20 en mathématiques et 16/20 au grand oral.</p><p class="en">Lycée Louis Aragon, Givors. Maths and physics-chemistry majors, 18/20 in maths and 16/20 in the final oral exam.</p></li>
+</ol>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band deep" id="competences">
+<div class="wrap">
+<h2 data-r><span class="fr">Compétences</span><span class="en">Skills</span></h2>
+<div class="skills" data-r>
+<div class="skr"><h3><i class="sw2" style="background:var(--prim);color:var(--prim)"></i><span class="fr">Conduite des REP</span><span class="en">PWR operations</span></h3><ul class="fr"><li>Circuits primaire et secondaire</li><li>Protection du réacteur, neutronique</li><li>Palier N4, simulateur pleine échelle</li></ul><ul class="en"><li>Primary and secondary circuits</li><li>Reactor protection, neutronics</li><li>N4 series, full-scope simulator</li></ul></div>
+<div class="skr"><h3><i class="sw2" style="background:var(--ok);color:var(--ok)"></i><span class="fr">Sûreté et radioprotection</span><span class="en">Safety and radiation protection</span></h3><ul class="fr"><li>Culture de sûreté, défense en profondeur</li><li>Habilitations SN1 et RP1</li><li>Dosimétrie et travail en zone contrôlée</li></ul><ul class="en"><li>Safety culture, defence in depth</li><li>SN1 and RP1 clearances</li><li>Dosimetry and controlled-area work</li></ul></div>
+<div class="skr"><h3><i class="sw2" style="background:var(--amb);color:var(--amb)"></i><span class="fr">Pédagogie</span><span class="en">Teaching</span></h3><ul class="fr"><li>Animation de formations techniques</li><li>Conception de supports et de quiz</li><li>Double validation technique et pédagogique</li></ul><ul class="en"><li>Delivering technical training</li><li>Designing course materials and quizzes</li><li>Technical and teaching validation</li></ul></div>
+<div class="skr"><h3><i class="sw2" style="background:var(--glow);color:var(--glow)"></i><span class="fr">Gestion de projet</span><span class="en">Project management</span></h3><ul class="fr"><li>Cahier des charges, objectifs QCD</li><li>Gantt, chemin critique, chiffrage</li><li>SWOT, SADT, analyse des risques</li></ul><ul class="en"><li>Specifications, cost-quality-time goals</li><li>Gantt, critical path, costing</li><li>SWOT, SADT, risk analysis</li></ul></div>
+<div class="skr"><h3><i class="sw2" style="background:var(--cool);color:var(--cool)"></i><span class="fr">Numérique</span><span class="en">Digital</span></h3><ul class="fr"><li>IA générative et cadre d'usage</li><li>Interface sur écran tactile, React</li><li>Excel, Word, PowerPoint</li></ul><ul class="en"><li>Generative AI and usage policy</li><li>Touchscreen HMI, React</li><li>Excel, Word, PowerPoint</li></ul></div>
+<div class="skr"><h3><i class="sw2" style="background:var(--glow2);color:var(--glow2)"></i><span class="fr">Chimie</span><span class="en">Chemistry</span></h3><ul class="fr"><li>Chimie organique et analytique</li><li>Génie des procédés</li><li>Radiochimie</li></ul><ul class="en"><li>Organic and analytical chemistry</li><li>Process engineering</li><li>Radiochemistry</li></ul></div>
+</div>
+<div class="langs" data-r>
+<div class="lg"><b><span class="fr">Français</span><span class="en">French</span></b><span class="fr">langue maternelle</span><span class="en">native</span></div>
+<div class="lg"><b><span class="fr">Anglais</span><span class="en">English</span></b><span class="fr">B2, TOEIC 770 (nov. 2026)</span><span class="en">B2, TOEIC 770 (Nov 2026)</span></div>
+<div class="lg"><b><span class="fr">Allemand</span><span class="en">German</span></b><span class="fr">niveau scolaire</span><span class="en">school level</span></div>
+<div class="lg"><b><span class="fr">Arabe</span><span class="en">Arabic</span></b><span class="fr">niveau scolaire</span><span class="en">school level</span></div>
+</div>
+<p class="soft fr">Rigueur, adaptabilité, organisation, travail en équipe. Permis B.</p>
+<p class="soft en">Rigour, adaptability, organisation, teamwork. Full driving licence.</p>
+</div>
+</section>
+
+<section class="band contact" id="contact">
+<div class="wrap">
+<h2 data-r><span class="fr">Restons en contact</span><span class="en">Let's stay in touch</span></h2>
+<p class="lead fr" data-r>Pour échanger sur la conduite des réacteurs, la formation dans le nucléaire ou un projet commun, écrivez-moi.</p>
+<p class="lead en" data-r>To talk about reactor operations, training in the nuclear industry or a joint project, drop me an email.</p>
+<a class="mail" href="mailto:moha.mansour69520@gmail.com" data-r>moha.mansour69520@gmail.com</a>
+<div class="btns" style="margin-top:0" data-r>
+<a class="btn main" href="mailto:moha.mansour69520@gmail.com"><span class="fr">Écrire un e-mail</span><span class="en">Send an email</span></a>
+<button class="btn" type="button" id="copy"><span class="fr">Copier l'adresse</span><span class="en">Copy address</span></button>
+</div>
+<p class="where fr">Basé entre Chooz (Ardennes) et Saint-Étienne.</p>
+<p class="where en">Based between Chooz (Ardennes) and Saint-Étienne, France.</p>
+</div>
+</section>
+</main>
+<footer><div class="wrap"><span class="fr">Mohamed-Amine Mansour, mis à jour en décembre 2026.</span><span class="en">Mohamed-Amine Mansour, updated December 2026.</span></div></footer>
+
+<script>
+{
+const root=document.documentElement;
+root.classList.add('js');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const lang=()=>root.dataset.lang==='en'?'en':'fr';
+
+/* hero canvas: core seen from above the pool */
+const cv=document.getElementById('core'),cx=cv.getContext('2d');
+let W=0,H=0,ccx=0,ccy=0,R=0,s=0,cells=[],parts=[],mx=0,my=0,sx=0,sy=0,running=false,vis=true;
+function sizeCore(){const d=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;if(!W||!H)return;cv.width=Math.round(W*d);cv.height=Math.round(H*d);cx.setTransform(d,0,0,d,0,0);
+const mob=W<760;ccx=mob?W*.5:W*.74;ccy=mob?H*.3:H*.36;R=Math.min(W,H)*(mob?.27:.3);s=R/4.6;cells=[];
+for(let i=-6;i<=6;i++)for(let j=-6;j<=6;j++){const x=i*s,y=j*s;if(x*x+y*y<R*R)cells.push({x,y,p:Math.random()*6.28,v:.5+Math.random()*1.2})}
+parts=Array.from({length:mob?55:120},()=>({x:Math.random()*W,y:Math.random()*H,r:.5+Math.random()*1.9,v:.12+Math.random()*.55,ph:Math.random()*6.28}));draw(performance.now(),true)}
+function draw(now,once){const t=now/1000;sx+=(mx-sx)*.05;sy+=(my-sy)*.05;
+cx.globalCompositeOperation='source-over';
+const bg=cx.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#071b33');bg.addColorStop(1,'#020812');cx.fillStyle=bg;cx.fillRect(0,0,W,H);
+const ox=ccx+sx*28,oy=ccy+sy*22;
+cx.globalCompositeOperation='lighter';
+let g=cx.createRadialGradient(ox,oy,0,ox,oy,R*2.4);g.addColorStop(0,'rgba(70,175,255,.42)');g.addColorStop(.45,'rgba(40,120,220,.16)');g.addColorStop(1,'rgba(10,40,90,0)');cx.fillStyle=g;cx.fillRect(0,0,W,H);
+for(const c of cells){const a=.42+.3*Math.sin(t*c.v+c.p);const x=ccx+c.x-s*.42,y=ccy+c.y-s*.42;cx.fillStyle=`rgba(110,200,255,${a*.5})`;cx.fillRect(x,y,s*.84,s*.84);cx.fillStyle=`rgba(225,248,255,${a*.32})`;cx.fillRect(x+s*.28,y+s*.28,s*.28,s*.28)}
+g=cx.createRadialGradient(ox,oy,0,ox,oy,R*.9);g.addColorStop(0,'rgba(210,245,255,.38)');g.addColorStop(1,'rgba(120,210,255,0)');cx.fillStyle=g;cx.fillRect(ccx-R*1.2,ccy-R*1.2,R*2.4,R*2.4);
+cx.strokeStyle='rgba(150,220,255,.07)';cx.lineWidth=2;
+for(let k=0;k<5;k++){cx.beginPath();for(let x=0;x<=W;x+=24){const y=H*(.12+k*.2)+Math.sin(x*.006+t*.7+k)*18+Math.sin(x*.013-t*.5)*9;x?cx.lineTo(x,y):cx.moveTo(x,y)}cx.stroke()}
+for(const p of parts){if(!once){p.y-=p.v;p.x+=Math.sin(t*.8+p.ph)*.25;if(p.y<-4){p.y=H+4;p.x=Math.random()*W}}cx.fillStyle=`rgba(170,225,255,${.18+p.r*.16})`;cx.beginPath();cx.arc(p.x,p.y,p.r,0,6.283);cx.fill()}
+cx.globalCompositeOperation='source-over';
+g=cx.createRadialGradient(W/2,H*.45,Math.min(W,H)*.3,W/2,H*.45,Math.max(W,H)*.8);g.addColorStop(0,'rgba(2,8,18,0)');g.addColorStop(1,'rgba(2,8,18,.8)');cx.fillStyle=g;cx.fillRect(0,0,W,H);
+if(!once&&running&&vis&&!document.hidden)requestAnimationFrame(n=>draw(n))}
+function start(){if(reduce||running)return;running=true;requestAnimationFrame(n=>draw(n))}
+const heroEl=document.getElementById('top');
+const hio=new IntersectionObserver(e=>{vis=e[0].isIntersecting;if(vis){running=false;start()}},{threshold:0});hio.observe(heroEl);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){running=false;start()}});
+heroEl.addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+const cro=new ResizeObserver(sizeCore);cro.observe(cv);
+start();
+
+/* nav state */
+const nav=document.getElementById('nav');
+const onScroll=()=>{nav.classList.toggle('solid',scrollY>40);fillUpd()};
+
+/* marquee loop */
+const mqt=document.getElementById('mqt');mqt.innerHTML+=mqt.innerHTML;
+
+/* word fill statement */
+const fills=[...document.querySelectorAll('.fill')];
+for(const el of fills){const words=el.textContent.trim().split(/\s+/);el.textContent='';words.forEach((w,i)=>{const sp=document.createElement('span');sp.textContent=w;el.append(sp);if(i<words.length-1)el.append(' ')})}
+function fillUpd(){for(const el of fills){if(!el.offsetParent)continue;const sp=el.children;if(reduce){for(const x of sp)x.style.opacity=1;continue}const r=el.getBoundingClientRect();const p=Math.min(1,Math.max(0,(innerHeight*.88-r.top)/(r.height+innerHeight*.3)));const n=sp.length;for(let i=0;i<n;i++)sp[i].style.opacity=i<p*n*1.05?1:.25}}
+addEventListener('scroll',()=>requestAnimationFrame(onScroll),{passive:true});
+
+/* reveal */
+const rio=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('in');rio.unobserve(e.target)}},{rootMargin:'0px 0px -8% 0px',threshold:.08});
+for(const el of document.querySelectorAll('[data-r]'))rio.observe(el);
+
+/* project visuals */
+document.getElementById('d38').innerHTML=Array.from({length:38},(_,i)=>`<i class="${i===0?'on':i===1?'nw':''}"></i>`).join('');
+document.getElementById('z79').innerHTML=Array.from({length:79},(_,i)=>`<i style="--k:${i}"></i>`).join('');
+
+/* gantt */
+const ot=[['OT5',9,1,0,'Grilles','Grilles'],['OT2',10,4,1,'Ventilateur','Fan motor'],['OT3',14,1,0,'Graissage','Greasing'],['OT9',14,3,1,'Visite type 2','Type 2 check'],['OT1',16,4,0,'Pièges à iode','Iodine traps'],['OT7',16,1,0,'Vanne','Valve test'],['OT6',17,6,1,'Visite type 3','Type 3 check'],['OT4',24,2,0,'VT1, graissage','VT1, greasing'],['OT8',27,2,1,'VT1, graissage','VT1, greasing']];
+document.getElementById('gantt').innerHTML=ot.map((o,k)=>`<div class="gr"><span class="l"><b>${o[0]}</b><span class="fr">${o[4]}</span><span class="en">${o[5]}</span></span><span class="tr"><i class="gb${o[3]?' crit':''}" style="left:${(o[1]-9)*5}%;width:${o[2]*5}%;--k:${k}"></i></span></div>`).join('');
+
+/* synoptic */
+const fig=document.getElementById('fig');
+const L={fr:{rx:'Réacteur',pz:'Pressuriseur',gv:'Générateur de vapeur',gvs:'GV',tu:'Turbine',al:'Alternateur',als:'Alt.',co:'Condenseur',re:'Réseau',ri:'Meuse',en:'Enceinte de confinement'},
+en:{rx:'Reactor',pz:'Pressuriser',gv:'Steam generator',gvs:'SG',tu:'Turbine',al:'Generator',als:'Gen.',co:'Condenser',re:'Grid',ri:'Meuse river',en:'Containment'}};
+function drawFig(){const W=fig.clientWidth,H=fig.clientHeight;if(!W||!H)return;const t=L[lang()],nar=W<560;const X=f=>Math.round(f*W),Y=f=>Math.round(f*H);
+const vx=X(.13),vw=Math.max(36,X(.065)),gx=X(.33),gw=Math.max(30,X(.055)),px=X(.225),pw=Math.max(18,X(.03));
+const tx0=X(.5),tx1=X(.64),ax0=X(.67),ax1=X(.78),cx0=X(.5),cx1=X(.64),hot=Y(.5),cold=Y(.72),stm=Y(.13);
+let o=`<defs><linearGradient id="cg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bdeeff"/><stop offset="1" stop-color="#5cc8ff"/></linearGradient></defs>`;
+const c0=X(.035),c1=X(.415),ct=Y(.2),cb=Y(.9),r=(c1-c0)/2;
+o+=`<path d="M${c0} ${cb}V${ct+r*.55}A${r} ${r*.55} 0 0 1 ${c1} ${ct+r*.55}V${cb}Z" fill="rgba(150,200,255,.05)" stroke="var(--line)" stroke-width="2"/><line x1="0" y1="${cb}" x2="${W}" y2="${cb}" stroke="var(--line)" stroke-width="2"/>`;
+o+=`<path d="M${vx+vw/2} ${hot}H${gx-gw/2}" stroke="var(--prim)" stroke-width="8"/><path d="M${gx-gw/2} ${cold}H${vx+vw/2}" stroke="var(--prim)" stroke-width="8" opacity=".75"/>`;
+o+=`<path class="flow" d="M${vx+vw/2} ${hot}H${gx-gw/2}M${gx-gw/2} ${cold}H${vx+vw/2}" stroke="#fff" stroke-width="2.5" fill="none" opacity=".85"/>`;
+o+=`<line x1="${px}" y1="${hot}" x2="${px}" y2="${Y(.42)}" stroke="var(--prim)" stroke-width="5"/><circle cx="${X(.245)}" cy="${cold}" r="${nar?9:12}" fill="var(--panel)" stroke="var(--prim)" stroke-width="4"/>`;
+o+=`<rect x="${vx-vw/2}" y="${Y(.36)}" width="${vw}" height="${Y(.48)}" rx="${vw/2}" fill="var(--panel)" stroke="var(--ink)" stroke-width="2.5"/><rect x="${vx-vw*.3}" y="${Y(.54)}" width="${vw*.6}" height="${Y(.22)}" rx="4" fill="url(#cg)"/>`;
+for(let i=1;i<4;i++)o+=`<line x1="${vx-vw*.3+vw*.15*i}" y1="${Y(.4)}" x2="${vx-vw*.3+vw*.15*i}" y2="${Y(.6)}" stroke="var(--ink)" stroke-width="2"/>`;
+o+=`<rect x="${px-pw/2}" y="${Y(.26)}" width="${pw}" height="${Y(.18)}" rx="${pw/2}" fill="var(--panel)" stroke="var(--ink)" stroke-width="2.5"/><rect x="${px-pw/2+3}" y="${Y(.35)}" width="${pw-6}" height="${Y(.085)}" rx="${(pw-6)/2}" fill="var(--prim)" opacity=".75"/>`;
+o+=`<rect x="${gx-gw/2}" y="${Y(.2)}" width="${gw}" height="${Y(.6)}" rx="${gw/2}" fill="var(--panel)" stroke="var(--ink)" stroke-width="2.5"/><path d="M${gx-gw*.25} ${cold-6}V${Y(.42)}A${gw*.25} ${gw*.25} 0 0 1 ${gx+gw*.25} ${Y(.42)}V${cold-6}" fill="none" stroke="var(--prim)" stroke-width="3"/>`;
+const sl=`M${gx} ${Y(.2)}V${stm}H${(tx0+tx1)/2}V${Y(.27)}`;o+=`<path d="${sl}" stroke="var(--glow)" stroke-width="7" fill="none"/><path class="flow" d="${sl}" stroke="#fff" stroke-width="2.5" fill="none" opacity=".85"/>`;
+o+=`<path d="M${tx0} ${Y(.31)}L${tx1} ${Y(.25)}V${Y(.49)}L${tx0} ${Y(.43)}Z" fill="var(--glow)" opacity=".85"/><line x1="${tx1}" y1="${Y(.37)}" x2="${ax0}" y2="${Y(.37)}" stroke="var(--ink)" stroke-width="4"/>`;
+o+=`<rect x="${ax0}" y="${Y(.29)}" width="${ax1-ax0}" height="${Y(.16)}" rx="6" fill="var(--panel)" stroke="var(--ink)" stroke-width="2.5"/><path d="M${ax0+8} ${Y(.37)}q${(ax1-ax0-16)/4} -${Y(.05)} ${(ax1-ax0-16)/2} 0t${(ax1-ax0-16)/2} 0" fill="none" stroke="var(--amb)" stroke-width="3"/>`;
+const gr=X(.9);o+=`<path d="M${ax1} ${Y(.37)}H${gr}" stroke="var(--amb)" stroke-width="3"/><path d="M${gr-12} ${Y(.53)}L${gr} ${Y(.2)}L${gr+12} ${Y(.53)}M${gr-14} ${Y(.27)}H${gr+14}M${gr-9} ${Y(.37)}H${gr+9}" stroke="var(--ink)" stroke-width="2.5" fill="none"/>`;
+o+=`<line x1="${(tx0+tx1)/2}" y1="${Y(.46)}" x2="${(tx0+tx1)/2}" y2="${Y(.58)}" stroke="var(--glow)" stroke-width="6"/><rect x="${cx0}" y="${Y(.58)}" width="${cx1-cx0}" height="${Y(.16)}" rx="6" fill="var(--panel)" stroke="var(--ink)" stroke-width="2.5"/>`;
+const fy=Y(.83),fw=`M${X(.53)} ${Y(.74)}V${fy}H${X(.385)}V${Y(.6)}H${gx+gw/2}`;o+=`<path d="${fw}" stroke="var(--glow2)" stroke-width="6" fill="none" opacity=".8"/><path class="flow" d="${fw}" stroke="#fff" stroke-width="2" fill="none" opacity=".8"/>`;
+const cw=`M${W} ${Y(.63)}H${cx0+8}M${cx0+8} ${Y(.69)}H${W}`;o+=`<path d="${cw}" stroke="var(--cool)" stroke-width="5" fill="none"/><path class="flow" d="${cw}" stroke="#fff" stroke-width="2" fill="none" opacity=".8"/>`;
+o+=`<path d="M${X(.8)} ${Y(.86)}q${X(.03)} -8 ${X(.06)} 0t${X(.06)} 0t${X(.06)} 0" stroke="var(--cool)" stroke-width="3" fill="none"/>`;
+const T=(x,y,s,a='middle',c='')=>`<text x="${x}" y="${y}" text-anchor="${a}" ${c}>${s}</text>`;
+o+=nar?T(vx,cb+20,t.rx):T(vx,Y(.355)-8,t.rx);o+=T(gx,Y(.8)+18,nar?t.gvs:t.gv);o+=T((tx0+tx1)/2,Y(.25)-8,t.tu);o+=T((ax0+ax1)/2,Y(.29)-8,nar?t.als:t.al);o+=T((cx0+cx1)/2,Y(.74)+18,t.co);o+=T(gr,Y(.2)-8,t.re);
+if(!nar){o+=T(px,Y(.26)-8,t.pz);o+=T((c0+c1)/2,cb+20,t.en,'middle','fill="var(--mute)"');o+=T(X(.86),Y(.86)-12,t.ri,'middle','fill="var(--cool)"');o+=T((vx+gx)/2,hot-10,'RCP','middle','class="tg" fill="var(--prim)"');o+=T(X(.42),stm-9,'VVP','middle','class="tg" fill="var(--glow)"');o+=T(X(.46),fy-8,'ARE','middle','class="tg" fill="var(--glow2)"');o+=T(X(.73),Y(.63)-9,'CRF','middle','class="tg" fill="var(--cool)"')}
+const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('aria-hidden','true');svg.innerHTML=o;fig.replaceChildren(svg)}
+const fro=new ResizeObserver(drawFig);fro.observe(fig);
+
+/* language */
+function setLang(l){root.dataset.lang=l;root.lang=l;for(const b of document.querySelectorAll('.lang button'))b.setAttribute('aria-pressed',String(b.dataset.set===l));
+fig.setAttribute('aria-label',l==='en'?'Simplified pressurised water reactor diagram: primary circuit, steam generator, turbine, generator, river-cooled condenser':'Schéma simplifié d\'un réacteur à eau pressurisée : circuit primaire, générateur de vapeur, turbine, alternateur, condenseur refroidi par la Meuse');
+drawFig();fillUpd();try{localStorage.setItem('mam-lang',l)}catch(e){}}
+for(const b of document.querySelectorAll('.lang button'))b.addEventListener('click',()=>setLang(b.dataset.set));
+let st='fr';try{st=localStorage.getItem('mam-lang')||((navigator.language||'').startsWith('fr')?'fr':'en')}catch(e){}
+setLang(st==='en'?'en':'fr');onScroll();
+
+/* copy */
+const cb=document.getElementById('copy');
+cb.addEventListener('click',async()=>{const en=lang()==='en';try{await navigator.clipboard.writeText('moha.mansour69520@gmail.com');cb.textContent=en?'Copied':'Adresse copiée'}catch(e){cb.textContent=en?'Select the address above':'Sélectionnez l\'adresse ci-dessus'}setTimeout(()=>{cb.innerHTML='<span class="fr">Copier l\'adresse</span><span class="en">Copy address</span>'},2500)});
+}
+</script>
+</body>
+</html>
