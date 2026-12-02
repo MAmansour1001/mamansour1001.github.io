@@ -29,7 +29,7 @@ body{margin:0;background:var(--abyss);color:var(--ink);font:17px/1.65 Archivo,sy
 :root[data-lang=en] .fr{display:none!important}
 :root:not([data-lang=en]) .en{display:none!important}
 h1,h2,h3{margin:0;line-height:1.02;letter-spacing:-.02em;text-wrap:balance}
-h2{font-size:clamp(34px,4.6vw,64px);font-weight:750;font-variation-settings:var(--wide);margin-bottom:18px}
+h2{font-size:clamp(30px,4.6vw,64px);overflow-wrap:break-word;font-weight:750;font-variation-settings:var(--wide);margin-bottom:18px}
 h3{font-size:clamp(21px,2vw,26px);font-weight:700;font-variation-settings:"wdth" 108;line-height:1.12}
 p{margin:0 0 14px;text-wrap:pretty}
 a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
@@ -99,16 +99,15 @@ h1{font-size:clamp(38px,9.4vw,124px);font-weight:800;font-variation-settings:var
 .lamp{display:inline-block;width:12px;height:12px;border-radius:50%;flex:none;background:var(--off)}
 .lamp.done{background:var(--ok);box-shadow:0 0 10px rgba(61,220,132,.55)}
 .lamp.now{background:var(--amb);box-shadow:0 0 0 4px rgba(255,192,68,.2),0 0 12px rgba(255,192,68,.6)}
-.legend{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:15px;color:var(--mute);margin:6px 0 0}
-.legend span{display:inline-flex;align-items:center;gap:8px}
 /* project stack */
 .stack{margin-top:clamp(36px,5vw,64px);display:grid;gap:28px}
 .pc{position:relative;background:linear-gradient(160deg,var(--panel2),var(--panel) 55%);border:1px solid var(--line);border-radius:24px;padding:clamp(22px,3.4vw,48px);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(22px,4vw,56px);box-shadow:0 -18px 44px rgba(0,0,0,.4)}
 .pc .s{color:var(--mute);font-size:15px;margin:8px 0 16px}
 .tags{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 18px;padding:0;list-style:none}
 .tags li{font-size:13px;font-weight:600;padding:4px 11px;border-radius:999px;border:1px solid var(--line);color:var(--glow2)}
-.steps{list-style:none;margin:0;padding:16px 0 0;border-top:1px solid var(--line);display:grid;gap:9px}
-.steps li{display:flex;align-items:center;gap:12px;font-size:15px}
+.points{list-style:none;margin:0;padding:16px 0 0;border-top:1px solid var(--line);display:grid;gap:9px}
+.points li{display:flex;align-items:baseline;gap:12px;font-size:15px}
+.points li::before{content:"";width:8px;height:8px;border-radius:2px;flex:none;background:var(--glow);box-shadow:0 0 8px var(--glow);transform:translateY(-2px)}
 .vis{background:rgba(4,11,22,.55);border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;justify-content:center;gap:14px;min-height:260px}
 .vis .cap{font-size:15px;color:var(--mute);margin:0}
 .vis .big{font-size:clamp(34px,4vw,52px);font-weight:800;font-variation-settings:var(--wide);line-height:1;color:var(--ink)}
@@ -117,6 +116,12 @@ h1{font-size:clamp(38px,9.4vw,124px);font-weight:800;font-variation-settings:var
 .dots i.on{background:var(--ok);border-color:var(--ok);box-shadow:0 0 12px rgba(61,220,132,.6)}
 .dots i.nw{border-color:var(--amb);animation:pulse 1.6s ease-in-out infinite}
 @keyframes pulse{50%{background:rgba(255,192,68,.45)}}
+.screen{position:relative;border:1px solid var(--line);border-radius:12px;background:linear-gradient(160deg,#0e2f55,#081a30);aspect-ratio:16/8;display:grid;place-items:center;overflow:hidden;padding:16px}
+.screen b{font-size:clamp(20px,2.4vw,28px);font-weight:800;font-variation-settings:var(--wide);text-align:center;transition:opacity 400ms ease,transform 500ms var(--ease-out)}
+.screen b.out{opacity:0;transform:translateY(10px)}
+.screen svg{position:absolute;left:0;right:0;bottom:0;width:100%;height:38%;opacity:.55}
+.room{display:flex;justify-content:center;gap:clamp(10px,2vw,18px)}
+.room svg{width:30px;height:34px}
 .zones{display:grid;grid-template-columns:repeat(auto-fill,minmax(13px,1fr));gap:6px}
 .zones i{aspect-ratio:1;border-radius:50%;background:var(--off);animation:scan 4.2s linear infinite;animation-delay:calc(var(--k)*45ms)}
 @keyframes scan{0%,82%,100%{background:var(--off);box-shadow:none}88%{background:var(--prim);box-shadow:0 0 10px var(--prim)}}
@@ -127,6 +132,7 @@ h1{font-size:clamp(38px,9.4vw,124px);font-weight:800;font-variation-settings:var
 .tabs b{font-size:13px;padding:4px 9px;border-radius:6px;border:1px solid var(--line);color:var(--mute);font-weight:700}
 .tabs b.cur{background:var(--prim);border-color:var(--prim);color:#fff}
 .bro p{padding:0 12px 14px;margin:0;font-size:15px}
+.tabs b{transition:background-color 300ms ease,border-color 300ms ease,color 300ms ease}
 .seg{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px}
 .seg i{height:10px;border-radius:3px;background:var(--off)}
 .seg i.on{background:var(--glow);box-shadow:0 0 10px rgba(92,200,255,.6)}
@@ -170,6 +176,16 @@ h1{font-size:clamp(38px,9.4vw,124px);font-weight:800;font-variation-settings:var
 .gnote{font-size:14px;color:var(--mute);margin-top:14px;display:flex;flex-wrap:wrap;gap:6px 18px}
 .gnote span{display:inline-flex;align-items:center;gap:7px}
 .sw{width:18px;height:10px;border-radius:3px;display:inline-block}
+.sadt{display:grid;grid-template-columns:minmax(0,1fr) 34px minmax(0,1.25fr) 34px minmax(0,1fr);grid-template-rows:auto 40px auto 40px auto;align-items:center;justify-items:center;text-align:center;font-size:14px;color:var(--mute);gap:0 6px}
+.c-ctl{grid-area:1/3}.c-av1{grid-area:2/3}.c-in{grid-area:3/1}.c-ah1{grid-area:3/2}.c-box{grid-area:3/3}.c-ah2{grid-area:3/4}.c-out{grid-area:3/5}.c-av2{grid-area:4/3}.c-res{grid-area:5/3}
+.sadt .lb{max-width:16ch;line-height:1.35}
+.sadt .lb b{display:block;color:var(--ink);font-size:13px;font-weight:700}
+.sadt .box{border:2px solid var(--glow);border-radius:12px;padding:18px 12px;color:var(--ink);font-weight:700;font-size:16px;line-height:1.25;box-shadow:0 0 28px rgba(92,200,255,.25);background:rgba(4,11,22,.6);width:100%}
+.ah,.av{position:relative;background:repeating-linear-gradient(90deg,var(--glow) 0 8px,transparent 8px 14px);animation:march 900ms linear infinite}
+.ah{height:3px;width:100%;align-self:center}
+.av{width:3px;height:100%;background:repeating-linear-gradient(180deg,var(--glow) 0 8px,transparent 8px 14px);animation-name:marchv}
+@keyframes march{to{background-position:14px 0}}
+@keyframes marchv{to{background-position:0 14px}}
 .duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px clamp(28px,5vw,72px);margin-top:clamp(36px,5vw,56px)}
 .note{border-top:1px solid var(--ink);padding-top:18px}
 .note .s{color:var(--mute);font-size:15px;margin:6px 0 12px}
@@ -202,12 +218,12 @@ h1{font-size:clamp(38px,9.4vw,124px);font-weight:800;font-variation-settings:var
 .mail:hover{background-size:100% 2px}
 .where{margin-top:26px;color:var(--mute)}
 footer{background:var(--abyss);color:var(--mute);font-size:14px;padding:22px max(5vw,18px);border-top:1px solid var(--line)}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ln>span,.fadein{animation:none}.mqt,.zones i,.dots i.nw,.typing i,.flow{animation:none}.chat .bub{animation:none;opacity:1}.js [data-r]{transform:none;transition:opacity 300ms ease}.js .gantt .gb,.js .tl::before{transform:none;transition:none}.btn:active{transform:none}}
+@media (prefers-reduced-motion:reduce){.ah,.av{animation:none}html{scroll-behavior:auto}.ln>span,.fadein{animation:none}.mqt,.zones i,.dots i.nw,.typing i,.flow{animation:none}.ah,.av{animation:none}.chat .bub{animation:none;opacity:1}.js [data-r]{transform:none;transition:opacity 300ms ease}.js .gantt .gb,.js .tl::before{transform:none;transition:none}.btn:active{transform:none}}
 @media(min-width:900px) and (min-height:700px){.pc{position:sticky;top:calc(92px + var(--i)*22px)}}
 @media(max-width:1000px){.pc{grid-template-columns:minmax(0,1fr)}.vis{min-height:0}.keys{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:900px){.sub,.cols,.case{grid-template-columns:minmax(0,1fr)}.langs{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:640px){.brand{display:none}.links{mask-image:linear-gradient(90deg,#000 78%,transparent)}.duo,.skr{grid-template-columns:minmax(0,1fr)}.gr{grid-template-columns:minmax(0,7.5em) minmax(0,1fr)}.gax{margin-left:calc(7.5em + 12px)}.gr .l b{display:none}.fig{height:310px}.kpis{gap:8px}.hero{align-items:end}}
-@media(max-width:360px){h1 .ln>span{white-space:normal!important}}
+@media(max-width:640px){.sadt{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 34px auto 34px auto auto;gap:0 14px}.c-in{grid-area:1/1/2/3}.c-av1{grid-area:2/1/3/3}.c-box{grid-area:3/1/4/3;max-width:260px}.c-av2{grid-area:4/1/5/3}.c-out{grid-area:5/1/6/3}.c-ctl{grid-area:6/1;margin-top:22px;align-self:start}.c-res{grid-area:6/2;margin-top:22px;align-self:start}.c-ah1,.c-ah2{display:none}.brand{display:none}.links{mask-image:linear-gradient(90deg,#000 78%,transparent)}.duo,.skr{grid-template-columns:minmax(0,1fr)}.gr{grid-template-columns:minmax(0,7.5em) minmax(0,1fr)}.gax{margin-left:calc(7.5em + 12px)}.gr .l b{display:none}.fig{height:310px}.kpis{gap:8px}.hero{align-items:end}}
+@media(max-width:640px){h1{font-variation-settings:"wdth" 108}}
 </style>
 </head>
 <body>
@@ -260,7 +276,7 @@ footer{background:var(--abyss);color:var(--mute);font-size:14px;padding:22px max
 <section class="band" id="role">
 <div class="wrap">
 <h2 data-r><span class="fr">Apprendre à piloter un réacteur pour pouvoir l'enseigner</span><span class="en">Learning to operate a reactor in order to teach it</span></h2>
-<p class="fill fr">À l'UFPI de Chooz, l'unité d'EDF qui forme les agents du parc nucléaire, je prépare la certification de formateur process. Je suis les formations des futurs opérateurs, puis j'anime moi-même des thèmes. En parallèle, je modernise les outils de formation : simulateur, contenus numériques et intelligence artificielle.</p>
+<p class="fill fr">À l'UFPI de Chooz, l'unité d'EDF qui forme les agents du parc nucléaire, je prépare la certification de formateur process. Je suis les formations des futurs opérateurs, puis j'anime moi-même des thèmes. En parallèle, je modernise les outils de formation&nbsp;: simulateur, contenus numériques et intelligence artificielle.</p>
 <p class="fill en">At UFPI Chooz, the EDF unit that trains the staff of the French nuclear fleet, I am working towards process trainer certification. I sit in on future operators' courses, then deliver topics myself. Alongside this, I modernise training tools: simulator hardware, digital content and artificial intelligence.</p>
 <p class="pull fr" data-r>La compétence des équipes de conduite est une barrière de sûreté. Mieux les former, c'est réduire le risque d'erreur en salle de commande.</p>
 <p class="pull en" data-r>Operating crews' competence is a safety barrier. Training them better reduces the risk of error in the control room.</p>
@@ -278,11 +294,10 @@ footer{background:var(--abyss);color:var(--mute);font-size:14px;padding:22px max
 <div data-r style="--d:120ms">
 <h3 class="ch"><span class="fr">Formations et habilitations EDF</span><span class="en">EDF training and qualifications</span></h3>
 <ul class="quals">
-<li><b>PFB3</b><span class="d"><span class="fr">oct.–nov. 2025</span><span class="en">Oct–Nov 2025</span></span><span class="t fr">Formation de base à la conduite du palier N4 : circuits primaire et secondaire, protection du réacteur.</span><span class="t en">Core N4 operations course: primary and secondary circuits, reactor protection.</span></li>
-<li><b><span class="fr">FISQ, habilitation SN1</span><span class="en">FISQ, SN1 clearance</span></b><span class="d"><span class="fr">validée</span><span class="en">obtained</span></span><span class="t fr">Formation initiale sûreté qualité.</span><span class="t en">Initial nuclear safety and quality training.</span></li>
-<li><b><span class="fr">RP1, radioprotection</span><span class="en">RP1, radiation protection</span></b><span class="d"><span class="fr">validée</span><span class="en">obtained</span></span><span class="t fr">Habilitation pour intervenir en zone contrôlée.</span><span class="t en">Clearance to work in controlled areas.</span></li>
-<li><b><span class="fr">CPTO, formateur process</span><span class="en">CPTO, process trainer</span></b><span class="d"><span class="fr">en cours</span><span class="en">in progress</span></span><span class="t fr">10 semaines de formation en fond de salle en 2026, puis animation encadrée.</span><span class="t en">10 weeks of observed courses in 2026, then supervised delivery.</span></li>
-<li><b><span class="fr">Formation pédagogique</span><span class="en">Teaching course</span></b><span class="d"><span class="fr">prévue</span><span class="en">planned</span></span><span class="t fr">Pour structurer ma pratique d'animation.</span><span class="t en">To structure my delivery as a trainer.</span></li>
+<li><b><span class="fr">Formation à la conduite du palier N4</span><span class="en">N4 reactor operations training</span></b><span class="d"><span class="fr">suivie</span><span class="en">completed</span></span><span class="t fr">Circuits primaire et secondaire, protection du réacteur.</span><span class="t en">Primary and secondary circuits, reactor protection.</span></li>
+<li><b><span class="fr">Habilitation sûreté nucléaire (SN1)</span><span class="en">Nuclear safety clearance (SN1)</span></b><span class="d"><span class="fr">obtenue</span><span class="en">obtained</span></span><span class="t fr">Culture de sûreté et qualité.</span><span class="t en">Safety culture and quality.</span></li>
+<li><b><span class="fr">Habilitation radioprotection (RP1)</span><span class="en">Radiation protection clearance (RP1)</span></b><span class="d"><span class="fr">obtenue</span><span class="en">obtained</span></span><span class="t fr">Intervention en zone contrôlée.</span><span class="t en">Work in controlled areas.</span></li>
+<li><b><span class="fr">Certification de formateur process</span><span class="en">Process trainer certification</span></b><span class="d"><span class="fr">en cours</span><span class="en">in progress</span></span><span class="t fr">Observation des formations, puis animation encadrée.</span><span class="t en">Observing courses, then supervised delivery.</span></li>
 </ul>
 </div>
 </div>
@@ -292,106 +307,96 @@ footer{background:var(--abyss);color:var(--mute);font-size:14px;padding:22px max
 <section class="band deep" id="projets">
 <div class="wrap">
 <h2 data-r><span class="fr">Quatre projets menés chez EDF</span><span class="en">Four projects at EDF</span></h2>
-<p class="lead fr" data-r>Le point de départ : une génération de formateurs à renouveler, des besoins de formation en hausse avec la relance du nucléaire, et des outils pédagogiques à remettre à niveau.</p>
+<p class="lead fr" data-r>Le point de départ&nbsp;: une génération de formateurs à renouveler, des besoins de formation en hausse avec la relance du nucléaire, et des outils pédagogiques à remettre à niveau.</p>
 <p class="lead en" data-r>The starting point: a generation of trainers to replace, growing training needs as French nuclear expands again, and teaching tools that need upgrading.</p>
-<div class="legend" data-r>
-<span><i class="lamp done"></i><span class="fr">terminé</span><span class="en">done</span></span>
-<span><i class="lamp now"></i><span class="fr">en cours</span><span class="en">in progress</span></span>
-<span><i class="lamp"></i><span class="fr">à venir</span><span class="en">upcoming</span></span>
-<span class="fr">Avancement à fin novembre 2026</span><span class="en">Status at end of November 2026</span>
-</div>
 <div class="stack">
 <article class="pc" style="--i:0">
 <div>
-<h3><span class="fr">Devenir formateur process certifié</span><span class="en">Becoming a certified process trainer</span></h3>
-<p class="s fr">Axe principal de mon apprentissage</p><p class="s en">Main thread of my apprenticeship</p>
-<p class="fr">Suivre les formations des futurs opérateurs, puis animer en autonomie. Premier thème animé : constitution de la matière et neutronique, validé sur les plans technique et pédagogique.</p>
-<p class="en">Sit in on future operators' courses, then deliver them on my own. First topic delivered: structure of matter and neutronics, validated on both technical and teaching grounds.</p>
-<ul class="tags"><li><span class="fr">Conduite N4</span><span class="en">N4 operations</span></li><li><span class="fr">Neutronique</span><span class="en">Neutronics</span></li><li><span class="fr">Animation</span><span class="en">Training delivery</span></li></ul>
-<ol class="steps">
-<li><i class="lamp done"></i><span class="fr">Formations PFB3 et FISQ</span><span class="en">PFB3 and FISQ courses</span></li>
-<li><i class="lamp now"></i><span class="fr">Fond de salle CPTO, 10 semaines</span><span class="en">CPTO observation, 10 weeks</span></li>
-<li><i class="lamp now"></i><span class="fr">Animation des thèmes, doublures et cafés pédagogiques</span><span class="en">Delivering topics, co-teaching, peer sessions</span></li>
-<li><i class="lamp"></i><span class="fr">Certification CPTO</span><span class="en">CPTO certification</span></li>
-</ol>
+<h3><span class="fr">Animer des formations à la conduite</span><span class="en">Delivering reactor operations training</span></h3>
+<p class="s fr">Le cœur de mon alternance</p><p class="s en">The core of my apprenticeship</p>
+<p class="fr">Je me forme pour devenir formateur process certifié. J'observe les formations des futurs opérateurs, j'anime des séances aux côtés de formateurs expérimentés, puis en autonomie. Chaque séance est validée sur le fond technique et sur la pédagogie.</p>
+<p class="en">I am training to become a certified process trainer. I observe future operators' courses, deliver sessions alongside experienced trainers, then on my own. Each session is validated on both technical content and teaching.</p>
+<ul class="tags"><li><span class="fr">Pédagogie</span><span class="en">Teaching</span></li><li><span class="fr">Conduite des REP</span><span class="en">PWR operations</span></li><li><span class="fr">Neutronique</span><span class="en">Neutronics</span></li></ul>
+<ul class="points">
+<li><span class="fr">Préparation et animation de séances</span><span class="en">Preparing and delivering sessions</span></li>
+<li><span class="fr">Animation en binôme avec des formateurs expérimentés</span><span class="en">Co-teaching with experienced trainers</span></li>
+<li><span class="fr">Échanges de pratiques entre formateurs</span><span class="en">Sharing practice with fellow trainers</span></li>
+</ul>
 </div>
 <div class="vis">
-<span class="big">1 / 38</span>
-<p class="cap fr">Thèmes du programme animés, de la neutronique à l'électricité de sauvegarde</p>
-<p class="cap en">Programme topics delivered, from neutronics to emergency power</p>
-<div class="dots" id="d38"></div>
+<div class="screen"><b id="topic"><span class="fr">Neutronique</span><span class="en">Neutronics</span></b><svg viewBox="0 0 200 40" preserveAspectRatio="none" aria-hidden="true"><path class="flow" d="M0 30 C 30 30, 40 8, 70 8 S 110 30, 140 22 S 180 10, 200 12" stroke="var(--glow)" stroke-width="2" fill="none"/></svg></div>
+<div class="room" aria-hidden="true"><svg viewBox="0 0 30 34"><circle cx="15" cy="9" r="7" fill="var(--panel2)" stroke="var(--line)"/><path d="M2 34c0-8 6-13 13-13s13 5 13 13z" fill="var(--panel2)" stroke="var(--line)"/></svg><svg viewBox="0 0 30 34"><circle cx="15" cy="9" r="7" fill="var(--panel2)" stroke="var(--line)"/><path d="M2 34c0-8 6-13 13-13s13 5 13 13z" fill="var(--panel2)" stroke="var(--line)"/></svg><svg viewBox="0 0 30 34"><circle cx="15" cy="9" r="7" fill="var(--panel2)" stroke="var(--line)"/><path d="M2 34c0-8 6-13 13-13s13 5 13 13z" fill="var(--panel2)" stroke="var(--line)"/></svg><svg viewBox="0 0 30 34"><circle cx="15" cy="9" r="7" fill="var(--panel2)" stroke="var(--line)"/><path d="M2 34c0-8 6-13 13-13s13 5 13 13z" fill="var(--panel2)" stroke="var(--line)"/></svg><svg viewBox="0 0 30 34"><circle cx="15" cy="9" r="7" fill="var(--panel2)" stroke="var(--line)"/><path d="M2 34c0-8 6-13 13-13s13 5 13 13z" fill="var(--panel2)" stroke="var(--line)"/></svg><svg viewBox="0 0 30 34"><circle cx="15" cy="9" r="7" fill="var(--panel2)" stroke="var(--line)"/><path d="M2 34c0-8 6-13 13-13s13 5 13 13z" fill="var(--panel2)" stroke="var(--line)"/></svg></div>
+<p class="cap fr">Des thèmes de la conduite, de la physique du cœur à la sûreté</p>
+<p class="cap en">Operations topics, from core physics to safety</p>
 </div>
 </article>
 <article class="pc" style="--i:1">
 <div>
 <h3><span class="fr">Remettre en conformité la baie incendie du simulateur</span><span class="en">Upgrading the simulator's fire detection panel</span></h3>
-<p class="s fr">Baie JDT, en binôme avec un autre alternant</p><p class="s en">JDT panel, with a fellow apprentice</p>
-<p class="fr">La baie repose sur un automate de 1998 qui n'est plus réparable et ne correspond plus à la salle de commande. Nous la reconstruisons avec un automate programmable et un écran tactile, en conservant le câblage existant. Je conçois l'interface opérateur, pour environ 94 % de moins qu'une baie neuve.</p>
-<p class="en">The panel runs on a 1998 controller that can no longer be repaired and no longer matches the control room. We are rebuilding it with a programmable controller and a touchscreen, keeping the existing wiring. I design the operator interface, for about 94% less than a new panel.</p>
+<p class="s fr">En binôme avec un autre alternant</p><p class="s en">With a fellow apprentice</p>
+<p class="fr">L'électronique d'origine n'est plus réparable et ne correspond plus à la salle de commande. Nous la remplaçons par un automate programmable et un écran tactile, en conservant le câblage existant et à coût maîtrisé. Je conçois l'interface opérateur.</p>
+<p class="en">The original electronics can no longer be repaired and no longer match the control room. We are replacing them with a programmable controller and a touchscreen, keeping the existing wiring and the cost under control. I design the operator interface.</p>
 <ul class="tags"><li><span class="fr">Automatisme</span><span class="en">Automation</span></li><li>IHM / HMI</li><li><span class="fr">Cahier des charges</span><span class="en">Specifications</span></li></ul>
-<ol class="steps">
-<li><i class="lamp done"></i><span class="fr">Cahier des charges validé, nov. 2026</span><span class="en">Specifications approved, Nov 2026</span></li>
-<li><i class="lamp"></i><span class="fr">Choix du matériel et devis, janv. 2027</span><span class="en">Hardware choice and quotes, Jan 2027</span></li>
-<li><i class="lamp"></i><span class="fr">Programmation de l'interface, 2027</span><span class="en">Interface programming, 2027</span></li>
-<li><i class="lamp"></i><span class="fr">Essais et mise en service, avr. 2028</span><span class="en">Testing and commissioning, Apr 2028</span></li>
-</ol>
+<ul class="points">
+<li><span class="fr">Rédaction du cahier des charges</span><span class="en">Writing the specifications</span></li>
+<li><span class="fr">Choix du matériel</span><span class="en">Choosing the hardware</span></li>
+<li><span class="fr">Conception de l'interface sur écran tactile</span><span class="en">Designing the touchscreen interface</span></li>
+<li><span class="fr">Essais et validation avec les formateurs</span><span class="en">Testing and validation with trainers</span></li>
+</ul>
 </div>
 <div class="vis">
-<span class="big">79</span>
-<p class="cap fr">Zones de détection et 4 fonctions à retrouver sur la nouvelle baie</p>
-<p class="cap en">Detection zones and 4 functions to restore on the new panel</p>
 <div class="zones" id="z79"></div>
+<p class="cap fr">Chaque zone de détection, retrouvée à l'identique sur le nouvel écran</p>
+<p class="cap en">Every detection zone, faithfully restored on the new screen</p>
 </div>
 </article>
 <article class="pc" style="--i:2">
 <div>
 <h3><span class="fr">Site de référence des systèmes N4</span><span class="en">N4 systems reference site</span></h3>
 <p class="s fr">Outil web pour les formateurs et les exploitants</p><p class="s en">Web tool for trainers and operators</p>
-<p class="fr">Un outil existait pour le palier 1 300 MW, rien pour le N4. J'ai recueilli les besoins auprès des formateurs et des exploitants, fait valider une maquette, et je rédige les fiches de chaque système à partir des dossiers de systèmes élémentaires.</p>
-<p class="en">A tool existed for the 1,300 MW series but not for N4. I gathered needs from trainers and operators, had a mock-up approved, and I am writing a page for each plant system from the system design documents.</p>
+<p class="fr">Un outil de ce type existait pour un autre palier, pas pour le N4. Je construis son équivalent&nbsp;: une fiche par système, avec schémas et explications, rédigée à partir de la documentation technique.</p>
+<p class="en">A tool like this existed for another reactor series, not for N4. I am building its equivalent: one page per system, with diagrams and explanations, written from the technical documentation.</p>
 <ul class="tags"><li><span class="fr">Recueil des besoins</span><span class="en">User research</span></li><li><span class="fr">Rédaction technique</span><span class="en">Technical writing</span></li></ul>
-<ol class="steps">
-<li><i class="lamp done"></i><span class="fr">Entretiens et priorisation des systèmes</span><span class="en">Interviews and system prioritisation</span></li>
-<li><i class="lamp done"></i><span class="fr">Arborescence et maquette validées</span><span class="en">Structure and mock-up approved</span></li>
-<li><i class="lamp now"></i><span class="fr">Contenus : 4 systèmes sur 8 rédigés</span><span class="en">Content: 4 of 8 systems written</span></li>
-<li><i class="lamp"></i><span class="fr">Mise en ligne de la V1, 2027</span><span class="en">Version 1 online, 2027</span></li>
-</ol>
+<ul class="points">
+<li><span class="fr">Recueil des besoins auprès des formateurs et exploitants</span><span class="en">Gathering needs from trainers and operators</span></li>
+<li><span class="fr">Conception de l'arborescence et de la maquette</span><span class="en">Designing the structure and mock-up</span></li>
+<li><span class="fr">Rédaction des fiches système</span><span class="en">Writing the system pages</span></li>
+</ul>
 </div>
 <div class="vis">
 <div class="bro"><div class="bar"><i></i><i></i><i></i></div>
-<div class="tabs"><b>RAM</b><b>RAZ</b><b class="cur">RCP</b><b>RCV</b><b>REA</b><b>REN</b></div>
-<p class="fr">RCP : circuit primaire</p><p class="en">RCP: primary circuit</p></div>
-<div class="seg"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i></div>
-<p class="cap fr">4 systèmes rédigés sur 8 prévus pour la V1</p><p class="cap en">4 of the 8 systems planned for V1 written</p>
+<div class="tabs" id="tabs"><b>RAM</b><b>RAZ</b><b class="cur">RCP</b><b>RCV</b><b>REA</b><b>REN</b></div>
+<p class="fr">Fiche système&nbsp;: schéma, rôle et fonctionnement</p><p class="en">System page: diagram, role and operation</p></div>
+<p class="cap fr">Une fiche claire pour chaque système de la centrale</p><p class="cap en">A clear page for every plant system</p>
 </div>
 </article>
 <article class="pc" style="--i:3">
 <div>
 <h3><span class="fr">Correspondant IA de la formation</span><span class="en">AI lead for training</span></h3>
-<p class="s fr">Un cadre d'usage de l'IA à l'UFPI</p><p class="s en">An AI usage framework for UFPI</p>
-<p class="fr">Aucun cadre n'existait pour utiliser l'IA en formation. Après le recueil des cas d'usage, je teste des outils au regard de la conformité informatique d'EDF et de la confidentialité, pour rédiger un cadre validé par le référent IA national.</p>
-<p class="en">There was no framework for using AI in training. After mapping use cases, I am testing tools against EDF's IT compliance and confidentiality rules to write a framework approved by the national AI lead.</p>
+<p class="s fr">Un cadre d'usage de l'IA pour les formateurs</p><p class="s en">An AI usage framework for trainers</p>
+<p class="fr">Aucun cadre n'existait pour utiliser l'IA en formation. Je recense les besoins, teste des outils au regard de la conformité informatique et de la confidentialité, et prépare un cadre d'usage pour les formateurs.</p>
+<p class="en">There was no framework for using AI in training. I map the needs, test tools against IT compliance and confidentiality rules, and prepare a usage framework for trainers.</p>
 <ul class="tags"><li><span class="fr">IA générative</span><span class="en">Generative AI</span></li><li><span class="fr">Conduite du changement</span><span class="en">Change management</span></li></ul>
-<ol class="steps">
-<li><i class="lamp done"></i><span class="fr">Cas d'usage prioritaires identifiés</span><span class="en">Priority use cases identified</span></li>
-<li><i class="lamp now"></i><span class="fr">Test d'au moins 5 outils</span><span class="en">Testing at least 5 tools</span></li>
-<li><i class="lamp"></i><span class="fr">Cadre d'usage validé, 2027</span><span class="en">Framework approved, 2027</span></li>
-<li><i class="lamp"></i><span class="fr">Formation des formateurs, 2027–2028</span><span class="en">Training the trainers, 2027–2028</span></li>
-</ol>
+<ul class="points">
+<li><span class="fr">Recueil des cas d'usage</span><span class="en">Mapping use cases</span></li>
+<li><span class="fr">Test d'outils et vérification de la conformité</span><span class="en">Testing tools and checking compliance</span></li>
+<li><span class="fr">Rédaction d'un cadre d'usage</span><span class="en">Writing a usage framework</span></li>
+<li><span class="fr">Accompagnement des formateurs</span><span class="en">Supporting trainers</span></li>
+</ul>
 </div>
 <div class="vis">
 <div class="chat">
-<div class="bub q" style="--d:0s"><span class="fr">Quel est le rôle du pressuriseur ?</span><span class="en">What does the pressuriser do?</span></div>
+<div class="bub q" style="--d:0s"><span class="fr">Quel est le rôle du pressuriseur&nbsp;?</span><span class="en">What does the pressuriser do?</span></div>
 <div class="bub a" style="--d:.9s"><span class="typing"><i></i><i></i><i></i></span></div>
 <div class="bub a" style="--d:1.8s"><span class="fr">Il maintient la pression du circuit primaire et absorbe les variations de volume de l'eau.</span><span class="en">It holds primary circuit pressure and absorbs changes in water volume.</span></div>
 </div>
-<p class="cap fr">Piste étudiée : un assistant qui répond aux questions de compréhension des futurs opérateurs à partir de la documentation officielle.</p>
+<p class="cap fr">Piste étudiée&nbsp;: un assistant qui répond aux questions de compréhension des futurs opérateurs à partir de la documentation officielle.</p>
 <p class="cap en">Idea under study: an assistant that answers trainee operators' questions from official documentation.</p>
 </div>
 </article>
 </div>
-<p class="also fr" data-r>Je conçois aussi des supports de formation, dont un quiz nucléaire interactif développé en React pour présenter mon projet d'apprentissage.</p>
-<p class="also en" data-r>I also design training materials, including an interactive nuclear quiz built in React to present my apprenticeship project.</p>
+<p class="also fr" data-r>Je conçois aussi des supports de formation, dont un quiz nucléaire interactif.</p>
+<p class="also en" data-r>I also design training materials, including an interactive nuclear quiz.</p>
 </div>
 </section>
 
@@ -400,7 +405,7 @@ footer{background:var(--abyss);color:var(--mute);font-size:14px;padding:22px max
 <h2 data-r><span class="fr">Le palier N4, mon terrain d'apprentissage</span><span class="en">The N4 reactor, where I learn</span></h2>
 <p class="lead fr" data-r>Chooz B compte deux réacteurs à eau pressurisée de 1 450 MW, têtes de série du palier N4, le plus puissant du parc historique français.</p>
 <p class="lead en" data-r>Chooz B has two 1,450 MW pressurised water reactors, the lead units of the N4 series, the most powerful of France's historic fleet.</p>
-<div class="fig" id="fig" role="img" aria-label="Schéma simplifié d'un réacteur à eau pressurisée : circuit primaire, générateur de vapeur, turbine, alternateur, condenseur refroidi par la Meuse" data-r></div>
+<div class="fig" id="fig" role="img" aria-label="Schéma simplifié d'un réacteur à eau pressurisée&nbsp;: circuit primaire, générateur de vapeur, turbine, alternateur, condenseur refroidi par la Meuse" data-r></div>
 <div class="keys" data-r>
 <div style="--c:var(--prim)"><b>RCP</b><span class="fr">Circuit primaire</span><span class="en">Primary circuit</span></div>
 <div style="--c:var(--glow)"><b>VVP</b><span class="fr">Vapeur vive principale</span><span class="en">Main steam</span></div>
@@ -412,41 +417,43 @@ footer{background:var(--abyss);color:var(--mute);font-size:14px;padding:22px max
 
 <section class="band deep" id="ecole">
 <div class="wrap">
-<h2 data-r><span class="fr">Projets d'école : la gestion de projet appliquée au nucléaire</span><span class="en">School projects: project management for nuclear sites</span></h2>
-<p class="lead fr" data-r>Études de cas et rapports réalisés à l'ISTP en 2026.</p>
-<p class="lead en" data-r>Case studies and reports completed at ISTP in 2026.</p>
+<h2 data-r><span class="fr">Projets d'école&nbsp;: comprendre l'entreprise et piloter un projet</span><span class="en">School projects: understanding the company and running a project</span></h2>
+<p class="lead fr" data-r>Travaux réalisés à l'ISTP.</p>
+<p class="lead en" data-r>Work completed at ISTP.</p>
 <div class="case" data-r>
 <div>
-<h3><span class="fr">Réponse à un appel d'offres EDF pour un arrêt de tranche</span><span class="en">Bid for an EDF refuelling outage contract</span></h3>
-<p class="muted" style="margin:8px 0 14px;font-size:15px"><span class="fr">Étude de cas, réacteur de 1 300 MW</span><span class="en">Case study, 1,300 MW reactor</span></p>
-<p class="fr">Pour une entreprise de maintenance fictive, j'ai construit la réponse technique et financière à 9 ordres de travail de ventilation et de réfrigération : affectation des équipes selon leur niveau, contraintes de dosimétrie en zone contrôlée, planning avec chemin critique, décision go / no go par SWOT et chiffrage.</p>
-<p class="en">For a fictional maintenance contractor, I built the technical and financial bid for 9 ventilation and cooling work orders: crew allocation by skill level, dose constraints in controlled areas, a schedule with its critical path, a SWOT-based go / no-go decision and full costing.</p>
-<div class="kpis">
-<div class="kpi"><b>360 h</b><span class="fr">de travail, 9 ordres</span><span class="en">of work, 9 orders</span></div>
-<div class="kpi"><b>13 / 40</b><span class="fr">jours ouvrés utilisés</span><span class="en">working days used</span></div>
-<div class="kpi"><b>26 609 €</b><span class="fr">prix de l'offre</span><span class="en">bid price</span></div>
+<h3><span class="fr">Rapport de connaissance de l'entreprise</span><span class="en">Company analysis report</span></h3>
+<p class="muted" style="margin:8px 0 14px;font-size:15px"><span class="fr">EDF, CNPE de Chooz et unité de formation</span><span class="en">EDF, Chooz plant and training unit</span></p>
+<p class="fr">J'ai modélisé le processus de formation avec la méthode SADT, posé un diagnostic SWOT, analysé le marché de l'électricité et mené une enquête par entretiens auprès d'un jeune ingénieur, d'un technicien et d'un ancien chef d'exploitation devenu formateur.</p>
+<p class="en">I modelled the training process with the SADT method, carried out a SWOT diagnosis, analysed the electricity market and interviewed a young engineer, a technician and a former shift manager turned trainer.</p>
+<ul class="tags"><li>SADT</li><li>SWOT</li><li><span class="fr">Enquête terrain</span><span class="en">Field interviews</span></li></ul>
 </div>
-</div>
-<div>
-<div class="gantt" id="gantt" data-r aria-label="Planning des 9 ordres de travail, du 9 au 28 mars"></div>
-<div class="gax"><span>9</span><span>14</span><span>19</span><span>24</span><span>28</span></div>
-<div class="gnote"><span><i class="sw" style="background:var(--prim)"></i><span class="fr">chemin critique, porté par le seul électromécanicien confirmé</span><span class="en">critical path, set by the only senior technician</span></span><span><i class="sw" style="background:var(--glow);opacity:.5"></i><span class="fr">tâches avec marge</span><span class="en">tasks with slack</span></span><span class="fr">Mars 2026</span><span class="en">March 2026</span></div>
+<div class="sadt" role="img" aria-label="Modèle SADT&nbsp;: entrée, fonction, sortie, contrôles et moyens">
+<div class="lb c-ctl"><b><span class="fr">Contrôles</span><span class="en">Controls</span></b><span class="fr">Exigences de sûreté, référentiels métiers</span><span class="en">Safety requirements, job standards</span></div>
+<div class="av c-av1"></div>
+<div class="lb c-in"><b><span class="fr">Entrée</span><span class="en">Input</span></b><span class="fr">Agents à former</span><span class="en">Staff to train</span></div>
+<div class="ah c-ah1"></div>
+<div class="box c-box"><span class="fr">Professionnaliser les agents</span><span class="en">Train and qualify staff</span></div>
+<div class="ah c-ah2"></div>
+<div class="lb c-out"><b><span class="fr">Sortie</span><span class="en">Output</span></b><span class="fr">Agents habilités et opérationnels</span><span class="en">Qualified, operational staff</span></div>
+<div class="av c-av2"></div>
+<div class="lb c-res"><b><span class="fr">Moyens</span><span class="en">Resources</span></b><span class="fr">Formateurs, simulateurs, budget</span><span class="en">Trainers, simulators, budget</span></div>
 </div>
 </div>
 <div class="duo">
 <article class="note" data-r>
-<h3><span class="fr">Rapport de connaissance de l'entreprise</span><span class="en">Company analysis report</span></h3>
-<p class="s fr">EDF, CNPE de Chooz et UFPI</p><p class="s en">EDF, Chooz plant and UFPI</p>
-<p class="fr">Modélisation SADT du processus de formation, diagnostic SWOT de l'UFPI, analyse du marché de l'électricité, et enquête par entretiens semi-directifs auprès d'un jeune ingénieur, d'un chargé de consignation et d'un ancien chef d'exploitation devenu formateur.</p>
-<p class="en">SADT model of the training process, SWOT diagnosis of UFPI, electricity market analysis, and semi-structured interviews with a young engineer, a lockout supervisor and a former shift manager turned trainer.</p>
-<ul class="tags"><li>SADT</li><li>SWOT</li><li><span class="fr">Enquête terrain</span><span class="en">Field interviews</span></li></ul>
-</article>
-<article class="note" data-r style="--d:120ms">
 <h3><span class="fr">Tuyingénierie, simulation de projet</span><span class="en">Tuyingénierie project simulation</span></h3>
 <p class="s fr">Travail en équipe</p><p class="s en">Team project</p>
-<p class="fr">Préparation du remplacement d'un réseau de tuyauterie incendie en huit semaines dans un bâtiment industriel : analyse des risques et fiches contraintes sur les déchets, les délais, la logistique, les traversées de paroi et l'indisponibilité du réseau incendie.</p>
-<p class="en">Planning the replacement of a fire protection piping network in an industrial building within eight weeks: risk analysis and constraint sheets covering waste, deadlines, logistics, wall penetrations and fire network downtime.</p>
+<p class="fr">Préparation du remplacement d'un réseau de tuyauterie incendie dans un bâtiment industriel&nbsp;: analyse des risques et fiches contraintes sur les déchets, les délais, la logistique et l'indisponibilité du réseau.</p>
+<p class="en">Planning the replacement of a fire protection piping network in an industrial building: risk analysis and constraint sheets covering waste, deadlines, logistics and network downtime.</p>
 <ul class="tags"><li><span class="fr">Analyse des risques</span><span class="en">Risk analysis</span></li><li><span class="fr">Planification</span><span class="en">Planning</span></li></ul>
+</article>
+<article class="note" data-r style="--d:120ms">
+<h3><span class="fr">Formation d'ingénieur généraliste</span><span class="en">Broad engineering curriculum</span></h3>
+<p class="s fr">Mines Saint-Étienne avec l'ISTP</p><p class="s en">Mines Saint-Étienne with ISTP</p>
+<p class="fr">Physique nucléaire, sûreté, cycle du combustible, radiochimie, génie des procédés, construction mécanique, statistiques et management de projet, en alternance avec le terrain.</p>
+<p class="en">Nuclear physics, safety, fuel cycle, radiochemistry, process engineering, mechanical design, statistics and project management, alternating with time on site.</p>
+<ul class="tags"><li><span class="fr">Sciences de l'ingénieur</span><span class="en">Engineering science</span></li><li><span class="fr">Alternance</span><span class="en">Work-study</span></li></ul>
 </article>
 </div>
 </div>
@@ -483,7 +490,7 @@ footer{background:var(--abyss);color:var(--mute);font-size:14px;padding:22px max
 <div class="skr"><h3><i class="sw2" style="background:var(--prim);color:var(--prim)"></i><span class="fr">Conduite des REP</span><span class="en">PWR operations</span></h3><ul class="fr"><li>Circuits primaire et secondaire</li><li>Protection du réacteur, neutronique</li><li>Palier N4, simulateur pleine échelle</li></ul><ul class="en"><li>Primary and secondary circuits</li><li>Reactor protection, neutronics</li><li>N4 series, full-scope simulator</li></ul></div>
 <div class="skr"><h3><i class="sw2" style="background:var(--ok);color:var(--ok)"></i><span class="fr">Sûreté et radioprotection</span><span class="en">Safety and radiation protection</span></h3><ul class="fr"><li>Culture de sûreté, défense en profondeur</li><li>Habilitations SN1 et RP1</li><li>Dosimétrie et travail en zone contrôlée</li></ul><ul class="en"><li>Safety culture, defence in depth</li><li>SN1 and RP1 clearances</li><li>Dosimetry and controlled-area work</li></ul></div>
 <div class="skr"><h3><i class="sw2" style="background:var(--amb);color:var(--amb)"></i><span class="fr">Pédagogie</span><span class="en">Teaching</span></h3><ul class="fr"><li>Animation de formations techniques</li><li>Conception de supports et de quiz</li><li>Double validation technique et pédagogique</li></ul><ul class="en"><li>Delivering technical training</li><li>Designing course materials and quizzes</li><li>Technical and teaching validation</li></ul></div>
-<div class="skr"><h3><i class="sw2" style="background:var(--glow);color:var(--glow)"></i><span class="fr">Gestion de projet</span><span class="en">Project management</span></h3><ul class="fr"><li>Cahier des charges, objectifs QCD</li><li>Gantt, chemin critique, chiffrage</li><li>SWOT, SADT, analyse des risques</li></ul><ul class="en"><li>Specifications, cost-quality-time goals</li><li>Gantt, critical path, costing</li><li>SWOT, SADT, risk analysis</li></ul></div>
+<div class="skr"><h3><i class="sw2" style="background:var(--glow);color:var(--glow)"></i><span class="fr">Gestion de projet</span><span class="en">Project management</span></h3><ul class="fr"><li>Cahier des charges, objectifs QCD</li><li>Planning, jalons, budget</li><li>SWOT, SADT, analyse des risques</li></ul><ul class="en"><li>Specifications, cost-quality-time goals</li><li>Scheduling, milestones, budget</li><li>SWOT, SADT, risk analysis</li></ul></div>
 <div class="skr"><h3><i class="sw2" style="background:var(--cool);color:var(--cool)"></i><span class="fr">Numérique</span><span class="en">Digital</span></h3><ul class="fr"><li>IA générative et cadre d'usage</li><li>Interface sur écran tactile, React</li><li>Excel, Word, PowerPoint</li></ul><ul class="en"><li>Generative AI and usage policy</li><li>Touchscreen HMI, React</li><li>Excel, Word, PowerPoint</li></ul></div>
 <div class="skr"><h3><i class="sw2" style="background:var(--glow2);color:var(--glow2)"></i><span class="fr">Chimie</span><span class="en">Chemistry</span></h3><ul class="fr"><li>Chimie organique et analytique</li><li>Génie des procédés</li><li>Radiochimie</li></ul><ul class="en"><li>Organic and analytical chemistry</li><li>Process engineering</li><li>Radiochemistry</li></ul></div>
 </div>
@@ -513,7 +520,7 @@ footer{background:var(--abyss);color:var(--mute);font-size:14px;padding:22px max
 </div>
 </section>
 </main>
-<footer><div class="wrap"><span class="fr">Mohamed-Amine Mansour, mis à jour en décembre 2026.</span><span class="en">Mohamed-Amine Mansour, updated December 2026.</span></div></footer>
+<footer><div class="wrap">Mohamed-Amine Mansour</div></footer>
 
 <script>
 {
@@ -569,12 +576,18 @@ const rio=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e
 for(const el of document.querySelectorAll('[data-r]'))rio.observe(el);
 
 /* project visuals */
-document.getElementById('d38').innerHTML=Array.from({length:38},(_,i)=>`<i class="${i===0?'on':i===1?'nw':''}"></i>`).join('');
 document.getElementById('z79').innerHTML=Array.from({length:79},(_,i)=>`<i style="--k:${i}"></i>`).join('');
 
-/* gantt */
-const ot=[['OT5',9,1,0,'Grilles','Grilles'],['OT2',10,4,1,'Ventilateur','Fan motor'],['OT3',14,1,0,'Graissage','Greasing'],['OT9',14,3,1,'Visite type 2','Type 2 check'],['OT1',16,4,0,'Pièges à iode','Iodine traps'],['OT7',16,1,0,'Vanne','Valve test'],['OT6',17,6,1,'Visite type 3','Type 3 check'],['OT4',24,2,0,'VT1, graissage','VT1, greasing'],['OT8',27,2,1,'VT1, graissage','VT1, greasing']];
-document.getElementById('gantt').innerHTML=ot.map((o,k)=>`<div class="gr"><span class="l"><b>${o[0]}</b><span class="fr">${o[4]}</span><span class="en">${o[5]}</span></span><span class="tr"><i class="gb${o[3]?' crit':''}" style="left:${(o[1]-9)*5}%;width:${o[2]*5}%;--k:${k}"></i></span></div>`).join('');
+/* rotating visuals */
+const topics=[['Neutronique','Neutronics'],['Circuit primaire','Primary circuit'],['Circuit secondaire','Secondary circuit'],['Protection du réacteur','Reactor protection'],['Sûreté en exploitation','Operational safety']];
+const tp=document.getElementById('topic'),tabs=[...document.querySelectorAll('#tabs b')];let ti=0,tb=2;
+function setTopic(){tp.innerHTML=`<span class="fr">${topics[ti][0]}</span><span class="en">${topics[ti][1]}</span>`}
+if(!reduce)setInterval(()=>{if(document.hidden)return;tp.classList.add('out');setTimeout(()=>{ti=(ti+1)%topics.length;setTopic();tp.classList.remove('out')},420);tabs[tb].classList.remove('cur');tb=(tb+1)%tabs.length;tabs[tb].classList.add('cur')},2600);
+
+/* fit the name on one line per row */
+const h1=document.querySelector('h1');
+function fitName(){h1.style.fontSize='';const avail=h1.clientWidth;let m=0;for(const sp of h1.querySelectorAll('.ln>span'))m=Math.max(m,sp.scrollWidth);if(m>avail){h1.style.fontSize=(parseFloat(getComputedStyle(h1).fontSize)*avail/m*.97)+'px'}}
+fitName();if(document.fonts)document.fonts.ready.then(fitName);addEventListener('resize',fitName);
 
 /* synoptic */
 const fig=document.getElementById('fig');
